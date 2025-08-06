@@ -1,0 +1,77 @@
+# Overview
+
+This is a web application for a Hebrew Telegram bot that scans receipts and provides smart insights about expenses. The project uses a full-stack architecture with React frontend, Express.js backend, and PostgreSQL database with Drizzle ORM. The application is built with modern web technologies including TypeScript, Tailwind CSS, and shadcn/ui components.
+
+# User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+# System Architecture
+
+## Frontend Architecture
+- **React 18** with TypeScript for the client-side application
+- **Vite** as the build tool and development server with hot module replacement
+- **Wouter** for client-side routing (lightweight alternative to React Router)
+- **TanStack Query** for server state management and API data fetching
+- **Tailwind CSS** with custom CSS variables for theming and responsive design
+- **shadcn/ui** component library providing pre-built accessible UI components
+- **React Hook Form** with Zod validation for form handling
+
+## Backend Architecture
+- **Express.js** server with TypeScript for API endpoints
+- **ESM modules** (type: "module") for modern JavaScript imports
+- Custom middleware for request logging and error handling
+- Modular route registration system with placeholder for API endpoints
+- Development-only Vite integration for hot reloading
+
+## Data Storage
+- **PostgreSQL** database using Neon serverless hosting
+- **Drizzle ORM** for type-safe database operations and migrations
+- Database schema defined in shared directory for type consistency
+- Simple user table with username/password authentication structure
+- In-memory storage fallback for development/testing
+
+## Authentication & Session Management
+- Basic user authentication system with username/password
+- **connect-pg-simple** for PostgreSQL-backed session storage
+- Shared schema validation using Zod for type safety
+
+## Development & Build System
+- **tsx** for development server with TypeScript execution
+- **esbuild** for production server bundling
+- Separate build processes for client (Vite) and server (esbuild)
+- Path aliases configured for clean imports (@, @shared, @assets)
+- TypeScript strict mode with comprehensive type checking
+
+## Internationalization
+- Hebrew language support with RTL (right-to-left) text direction
+- Noto Sans Hebrew font for proper Hebrew typography
+- Localized meta tags and content structure
+
+# External Dependencies
+
+## Database & ORM
+- **@neondatabase/serverless** - Serverless PostgreSQL database hosting
+- **drizzle-orm** - TypeScript ORM for database operations
+- **drizzle-kit** - Database migration and schema management tools
+
+## UI & Styling
+- **@radix-ui/** - Comprehensive set of accessible UI primitives
+- **tailwindcss** - Utility-first CSS framework
+- **class-variance-authority** - Component variant management
+- **lucide-react** - Icon library for UI components
+
+## Form & Data Handling
+- **react-hook-form** - Form state management and validation
+- **@hookform/resolvers** - Form validation resolvers
+- **zod** - Runtime type validation and schema definition
+- **date-fns** - Date manipulation and formatting utilities
+
+## Development Tools
+- **@replit/vite-plugin-runtime-error-modal** - Enhanced error reporting in development
+- **@replit/vite-plugin-cartographer** - Replit-specific development tooling
+- **autoprefixer** - CSS vendor prefix automation
+
+## Server Dependencies
+- **connect-pg-simple** - PostgreSQL session store for Express
+- **nanoid** - Unique ID generation for sessions and entities
