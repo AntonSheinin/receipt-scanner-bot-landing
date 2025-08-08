@@ -49,11 +49,11 @@ export default function Home() {
               </div>
             </div>
             
-            <div className="hidden lg:flex items-center space-x-reverse space-x-6 xl:space-x-8">
-              <button onClick={() => scrollToSection('features')} className="text-sm xl:text-base text-neutral-600 hover:text-primary transition-colors px-3 py-2 rounded-md hover:bg-neutral-50">תכונות</button>
-              <button onClick={() => scrollToSection('how-it-works')} className="text-sm xl:text-base text-neutral-600 hover:text-primary transition-colors px-3 py-2 rounded-md hover:bg-neutral-50">איך זה עובד</button>
-              <button onClick={() => scrollToSection('examples')} className="text-sm xl:text-base text-neutral-600 hover:text-primary transition-colors px-3 py-2 rounded-md hover:bg-neutral-50">דוגמאות</button>
-              <button onClick={() => scrollToSection('contact')} className="text-sm xl:text-base text-neutral-600 hover:text-primary transition-colors px-3 py-2 rounded-md hover:bg-neutral-50">צור קשר</button>
+            <div className="hidden lg:flex items-center space-x-reverse space-x-4 lg:space-x-6 xl:space-x-8">
+              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-2 lg:px-3 xl:px-4 py-2 rounded-md hover:bg-neutral-50">תכונות</button>
+              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-2 lg:px-3 xl:px-4 py-2 rounded-md hover:bg-neutral-50">איך זה עובד</button>
+              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-2 lg:px-3 xl:px-4 py-2 rounded-md hover:bg-neutral-50">דוגמאות</button>
+              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-2 lg:px-3 xl:px-4 py-2 rounded-md hover:bg-neutral-50">צור קשר</button>
             </div>
             
             <Button
@@ -69,11 +69,11 @@ export default function Home() {
           {/* Mobile/Tablet Menu */}
           {mobileMenuOpen && (
             <div className="lg:hidden py-3 sm:py-4 border-t border-neutral-200 bg-white">
-              <div className="flex flex-col space-y-2 sm:space-y-3">
-                <button onClick={() => scrollToSection('features')} className="text-right text-neutral-600 hover:text-primary transition-colors py-2 px-3 rounded-md hover:bg-neutral-50">תכונות</button>
-                <button onClick={() => scrollToSection('how-it-works')} className="text-right text-neutral-600 hover:text-primary transition-colors py-2 px-3 rounded-md hover:bg-neutral-50">איך זה עובד</button>
-                <button onClick={() => scrollToSection('examples')} className="text-right text-neutral-600 hover:text-primary transition-colors py-2 px-3 rounded-md hover:bg-neutral-50">דוגמאות</button>
-                <button onClick={() => scrollToSection('contact')} className="text-right text-neutral-600 hover:text-primary transition-colors py-2 px-3 rounded-md hover:bg-neutral-50">צור קשר</button>
+              <div className="flex flex-col space-y-1 sm:space-y-2">
+                <button onClick={() => scrollToSection('features')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">תכונות</button>
+                <button onClick={() => scrollToSection('how-it-works')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">איך זה עובד</button>
+                <button onClick={() => scrollToSection('examples')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">דוגמאות</button>
+                <button onClick={() => scrollToSection('contact')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">צור קשר</button>
               </div>
             </div>
           )}
