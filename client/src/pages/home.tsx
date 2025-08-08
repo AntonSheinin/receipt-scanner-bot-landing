@@ -111,65 +111,11 @@ export default function Home() {
             
             <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
               <div className="rounded-2xl sm:rounded-3xl shadow-2xl mx-auto w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-sm xl:max-w-md bg-white p-4 sm:p-6">
-                <svg
-                  viewBox="0 0 300 400"
-                  className="w-full h-auto"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  {/* Phone Frame */}
-                  <rect x="20" y="20" width="260" height="360" rx="25" fill="#1f2937" stroke="#374151" strokeWidth="2"/>
-                  <rect x="35" y="45" width="230" height="310" rx="15" fill="#f8fafc"/>
-                  
-                  {/* Phone Screen Content */}
-                  <rect x="45" y="55" width="210" height="40" rx="5" fill="#3b82f6"/>
-                  <text x="150" y="78" textAnchor="middle" fill="white" fontSize="12" fontFamily="system-ui">בוט סריקת קבלות</text>
-                  
-                  {/* Receipt Image Area */}
-                  <rect x="60" y="110" width="180" height="120" rx="10" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="1"/>
-                  
-                  {/* Receipt Content */}
-                  <rect x="70" y="120" width="160" height="100" rx="5" fill="white"/>
-                  <text x="75" y="135" fill="#1f2937" fontSize="8" fontFamily="system-ui">סופר דילי</text>
-                  <text x="75" y="145" fill="#6b7280" fontSize="6" fontFamily="system-ui">רח׳ הרצל 15, תל אביב</text>
-                  
-                  {/* Receipt Items */}
-                  <text x="75" y="160" fill="#374151" fontSize="7" fontFamily="system-ui">חלב 3% - 1 ליטר</text>
-                  <text x="210" y="160" fill="#374151" fontSize="7" fontFamily="system-ui" textAnchor="end">₪5.90</text>
-                  
-                  <text x="75" y="170" fill="#374151" fontSize="7" fontFamily="system-ui">לחם פיתה</text>
-                  <text x="210" y="170" fill="#374151" fontSize="7" fontFamily="system-ui" textAnchor="end">₪4.50</text>
-                  
-                  <text x="75" y="180" fill="#374151" fontSize="7" fontFamily="system-ui">עגבניות - 1 ק״ג</text>
-                  <text x="210" y="180" fill="#374151" fontSize="7" fontFamily="system-ui" textAnchor="end">₪8.90</text>
-                  
-                  <line x1="75" y1="190" x2="210" y2="190" stroke="#e5e7eb"/>
-                  <text x="75" y="205" fill="#1f2937" fontSize="8" fontFamily="system-ui" fontWeight="bold">סה״כ:</text>
-                  <text x="210" y="205" fill="#1f2937" fontSize="8" fontFamily="system-ui" fontWeight="bold" textAnchor="end">₪19.30</text>
-                  
-                  {/* Scanning Animation Lines */}
-                  <g opacity="0.7">
-                    <line x1="60" y1="130" x2="240" y2="130" stroke="#10b981" strokeWidth="2">
-                      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
-                    </line>
-                    <line x1="60" y1="150" x2="240" y2="150" stroke="#10b981" strokeWidth="2">
-                      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="0.3s" repeatCount="indefinite"/>
-                    </line>
-                    <line x1="60" y1="170" x2="240" y2="170" stroke="#10b981" strokeWidth="2">
-                      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="0.6s" repeatCount="indefinite"/>
-                    </line>
-                  </g>
-                  
-                  {/* Recognition Status */}
-                  <rect x="50" y="240" width="200" height="30" rx="15" fill="#10b981"/>
-                  <text x="150" y="258" textAnchor="middle" fill="white" fontSize="10" fontFamily="system-ui">✓ הקבלה זוהתה בהצלחה</text>
-                  
-                  {/* Chat Messages */}
-                  <rect x="50" y="280" width="140" height="25" rx="12" fill="#e5e7eb"/>
-                  <text x="60" y="295" fill="#374151" fontSize="8" fontFamily="system-ui">כמה הוצאתי על מזון השבוע?</text>
-                  
-                  <rect x="110" y="310" width="140" height="25" rx="12" fill="#3b82f6"/>
-                  <text x="120" y="325" fill="white" fontSize="8" fontFamily="system-ui">השבוע הוצאת ₪156 על מזון</text>
-                </svg>
+                <img 
+                  src="/attached_assets/generated_images/Hebrew_grocery_store_receipt_03c81802.png"
+                  alt="קבלה עברית אמיתית מסופרמרקט"
+                  className="w-full h-auto rounded-lg shadow-md"
+                />
               </div>
               
               <div className="absolute -top-4 sm:-top-6 -right-4 sm:-right-6 bg-secondary p-3 sm:p-4 rounded-full shadow-lg">
@@ -282,8 +228,8 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Taking photo of receipt" 
+                src="/attached_assets/generated_images/Phone_scanning_Hebrew_receipt_779bfca8.png" 
+                alt="סריקת קבלה עברית עם הטלפון" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
               <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">צלם את הקבלה</h3>
@@ -302,8 +248,8 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="AI processing receipt data" 
+                src="/attached_assets/generated_images/Hebrew_text_recognition_processing_55f28445.png" 
+                alt="עיבוד וזיהוי טקסט עברי" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
               <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">הבוט מזהה ושומר</h3>
@@ -319,8 +265,8 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Getting insights from data" 
+                src="/attached_assets/generated_images/Hebrew_Telegram_chat_interface_4f170f70.png" 
+                alt="ממשק טלגרם עברי לשאלות ותשובות" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
               <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">שאל וקבל תובנות</h3>
