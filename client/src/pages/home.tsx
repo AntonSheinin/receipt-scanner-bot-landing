@@ -49,11 +49,11 @@ export default function Home() {
               </div>
             </div>
             
-            <div className="hidden lg:flex items-center space-x-reverse space-x-4 lg:space-x-6 xl:space-x-8">
-              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-2 lg:px-3 xl:px-4 py-2 rounded-md hover:bg-neutral-50">תכונות</button>
-              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-2 lg:px-3 xl:px-4 py-2 rounded-md hover:bg-neutral-50">איך זה עובד</button>
-              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-2 lg:px-3 xl:px-4 py-2 rounded-md hover:bg-neutral-50">דוגמאות</button>
-              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-2 lg:px-3 xl:px-4 py-2 rounded-md hover:bg-neutral-50">צור קשר</button>
+            <div className="hidden lg:flex items-center gap-2 lg:gap-4 xl:gap-6">
+              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">תכונות</button>
+              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">איך זה עובד</button>
+              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">דוגמאות</button>
+              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">צור קשר</button>
             </div>
             
             <Button
@@ -112,7 +112,7 @@ export default function Home() {
             <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
               <div className="rounded-2xl sm:rounded-3xl shadow-2xl mx-auto w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-sm xl:max-w-md bg-white p-4 sm:p-6">
                 <img 
-                  src="/attached_assets/generated_images/Hebrew_grocery_store_receipt_03c81802.png"
+                  src="/images/Hebrew_grocery_store_receipt_03c81802.png"
                   alt="קבלה עברית אמיתית מסופרמרקט"
                   className="w-full h-auto rounded-lg shadow-md"
                 />
@@ -228,7 +228,7 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src="/attached_assets/generated_images/Phone_scanning_Hebrew_receipt_779bfca8.png" 
+                src="/images/Phone_scanning_Hebrew_receipt_779bfca8.png" 
                 alt="סריקת קבלה עברית עם הטלפון" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
@@ -248,7 +248,7 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src="/attached_assets/generated_images/Hebrew_text_recognition_processing_55f28445.png" 
+                src="/images/Hebrew_text_recognition_processing_55f28445.png" 
                 alt="עיבוד וזיהוי טקסט עברי" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
@@ -265,7 +265,7 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src="/attached_assets/generated_images/Hebrew_Telegram_chat_interface_4f170f70.png" 
+                src="/images/Hebrew_Telegram_chat_interface_4f170f70.png" 
                 alt="ממשק טלגרם עברי לשאלות ותשובות" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
