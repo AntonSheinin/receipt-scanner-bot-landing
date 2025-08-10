@@ -550,7 +550,6 @@ export default function Home() {
                 <li><button onClick={() => scrollToSection('features')} className="hover:text-white transition-colors text-right w-full">תכונות</button></li>
                 <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-white transition-colors text-right w-full">איך זה עובד</button></li>
                 <li><button onClick={() => scrollToSection('examples')} className="hover:text-white transition-colors text-right w-full">דוגמאות</button></li>
-                <li><button onClick={() => scrollToSection('donate')} className="hover:text-white transition-colors text-right w-full">תמיכה</button></li>
                 <li><button onClick={() => scrollToSection('contact')} className="hover:text-white transition-colors text-right w-full">צור קשר</button></li>
               </ul>
             </div>
