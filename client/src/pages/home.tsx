@@ -416,7 +416,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-10 md:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
-              צור קשר ותמיכה
+              צור קשר
             </h2>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
               יש לך שאלות או רוצה לתמוך בפרויקט? אנחנו כאן בשבילך
@@ -424,19 +424,8 @@ export default function Home() {
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* Donate Section - Left */}
-            <div id="donate">
-              <div className="mb-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-800 mb-2">תמיכה בפרויקט</h3>
-                <p className="text-neutral-600">
-                  עזור לנו להמשיך לפתח ולשפר את הבוט עבורך
-                </p>
-              </div>
-              <DonateButton />
-            </div>
-            
-            {/* Contact Section - Right */}
-            <div>
+            {/* Contact Section - Right (appears first on mobile) */}
+            <div className="order-2 lg:order-1">
               <Card className="shadow-lg">
                 <CardContent className="p-4 sm:p-6 md:p-8">
                   <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">שלח לנו הודעה</h3>
@@ -470,6 +459,17 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+            
+            {/* Donate Section - Left (appears second on mobile) */}
+            <div id="donate" className="order-1 lg:order-2">
+              <div className="mb-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-neutral-800 mb-2">תמיכה בפרויקט</h3>
+                <p className="text-neutral-600">
+                  עזור לנו להמשיך לפתח ולשפר את הבוט עבורך
+                </p>
+              </div>
+              <DonateButton />
             </div>
           </div>
         </div>
