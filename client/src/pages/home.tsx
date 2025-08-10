@@ -4,6 +4,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import DonateButton from "@/components/DonateButton";
 import { 
   Receipt, 
@@ -23,11 +29,13 @@ import {
   Clock,
   Mail,
   Menu,
-  X
+  X,
+  Languages
 } from "lucide-react";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [currentLanguage, setCurrentLanguage] = useState("עב");
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -58,6 +66,27 @@ export default function Home() {
               <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">איך זה עובד</button>
               <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">דוגמאות</button>
               <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">צור קשר</button>
+              
+              {/* Language Selector */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" className="border-neutral-400 hover:bg-neutral-100 px-3 py-2 text-sm font-medium">
+                    <Languages className="w-4 h-4 ml-2" />
+                    {currentLanguage}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-32">
+                  <DropdownMenuItem onClick={() => setCurrentLanguage("עב")} className="cursor-pointer">
+                    עב Hebrew
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setCurrentLanguage("РУ")} className="cursor-pointer">
+                    РУ Russian
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setCurrentLanguage("EN")} className="cursor-pointer">
+                    EN English
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
             
             <Button
@@ -78,6 +107,29 @@ export default function Home() {
                 <button onClick={() => scrollToSection('how-it-works')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">איך זה עובד</button>
                 <button onClick={() => scrollToSection('examples')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">דוגמאות</button>
                 <button onClick={() => scrollToSection('contact')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">צור קשר</button>
+                
+                {/* Mobile Language Selector */}
+                <div className="pt-2 border-t border-neutral-300">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="outline" size="sm" className="w-full border-neutral-400 hover:bg-neutral-100 px-3 py-2 text-sm font-medium">
+                        <Languages className="w-4 h-4 ml-2" />
+                        Language: {currentLanguage}
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-32">
+                      <DropdownMenuItem onClick={() => setCurrentLanguage("עב")} className="cursor-pointer">
+                        עב Hebrew
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setCurrentLanguage("РУ")} className="cursor-pointer">
+                        РУ Russian
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => setCurrentLanguage("EN")} className="cursor-pointer">
+                        EN English
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
               </div>
             </div>
           )}
