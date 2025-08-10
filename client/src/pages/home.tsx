@@ -533,7 +533,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-neutral-800 text-white py-8 sm:py-10 md:py-12">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             <div className="sm:col-span-2 lg:col-span-2">
               <div className="flex items-center mb-3 sm:mb-4">
                 <Receipt className="text-primary text-xl sm:text-2xl ml-2 flex-shrink-0" />
@@ -542,16 +542,6 @@ export default function Home() {
               <p className="text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
                 הבוט החכם לסריקת קבלות ומתן תובנות על ההוצאות. פשוט, מהיר ומאובטח.
               </p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">קישורים מהירים</h4>
-              <ul className="space-y-1 sm:space-y-2 text-neutral-300 text-sm sm:text-base">
-                <li><button onClick={() => scrollToSection('features')} className="hover:text-white transition-colors text-right w-full">תכונות</button></li>
-                <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-white transition-colors text-right w-full">איך זה עובד</button></li>
-                <li><button onClick={() => scrollToSection('examples')} className="hover:text-white transition-colors text-right w-full">דוגמאות</button></li>
-                <li><button onClick={() => scrollToSection('contact')} className="hover:text-white transition-colors text-right w-full">צור קשר</button></li>
-              </ul>
             </div>
             
             <div>
