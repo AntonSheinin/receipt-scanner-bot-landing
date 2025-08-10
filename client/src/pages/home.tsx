@@ -696,74 +696,74 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-6">
-            <Card className="bg-blue-50 border border-blue-200 hover:shadow-md transition-shadow xl:col-span-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <Card className="bg-blue-50 border border-blue-200 hover:shadow-md transition-shadow">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start mb-2 sm:mb-4">
-                  <MessageCircle className="text-primary text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.time}</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[0]}"</p>
+                  <MessageCircle className={`text-primary text-lg sm:text-xl mt-1 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2 sm:ml-3' : 'mr-2 sm:mr-3'}`} />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base leading-tight break-words">{currentContent.questionTitles.time}</h4>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed break-words">"{currentContent.examples.cards[0]}"</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-green-50 border border-green-200 hover:shadow-md transition-shadow xl:col-span-1">
+            <Card className="bg-green-50 border border-green-200 hover:shadow-md transition-shadow">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start mb-2 sm:mb-4">
-                  <MapPin className="text-secondary text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.location}</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[1]}"</p>
+                  <MapPin className={`text-secondary text-lg sm:text-xl mt-1 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2 sm:ml-3' : 'mr-2 sm:mr-3'}`} />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base leading-tight break-words">{currentContent.questionTitles.location}</h4>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed break-words">"{currentContent.examples.cards[1]}"</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-yellow-50 border border-yellow-200 hover:shadow-md transition-shadow xl:col-span-1">
+            <Card className="bg-yellow-50 border border-yellow-200 hover:shadow-md transition-shadow">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start mb-2 sm:mb-4">
-                  <Tags className="text-accent text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.categories}</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[2]}"</p>
+                  <Tags className={`text-accent text-lg sm:text-xl mt-1 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2 sm:ml-3' : 'mr-2 sm:mr-3'}`} />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base leading-tight break-words">{currentContent.questionTitles.categories}</h4>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed break-words">"{currentContent.examples.cards[2]}"</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-purple-50 border border-purple-200 hover:shadow-md transition-shadow xl:col-span-1">
+            <Card className="bg-purple-50 border border-purple-200 hover:shadow-md transition-shadow">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start mb-2 sm:mb-4">
-                  <TrendingUp className="text-purple-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.statistics}</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[3]}"</p>
+                  <TrendingUp className={`text-purple-600 text-lg sm:text-xl mt-1 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2 sm:ml-3' : 'mr-2 sm:mr-3'}`} />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base leading-tight break-words">{currentContent.questionTitles.statistics}</h4>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed break-words">"{currentContent.examples.cards[3]}"</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-red-50 border border-red-200 hover:shadow-md transition-shadow xl:col-span-1">
+            <Card className="bg-red-50 border border-red-200 hover:shadow-md transition-shadow">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start mb-2 sm:mb-4">
-                  <Search className="text-red-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.productSearch}</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[4]}"</p>
+                  <Search className={`text-red-600 text-lg sm:text-xl mt-1 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2 sm:ml-3' : 'mr-2 sm:mr-3'}`} />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base leading-tight break-words">{currentContent.questionTitles.productSearch}</h4>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed break-words">"{currentContent.examples.cards[4]}"</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="bg-indigo-50 border border-indigo-200 hover:shadow-md transition-shadow xl:col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-1">
+            <Card className="bg-indigo-50 border border-indigo-200 hover:shadow-md transition-shadow">
               <CardContent className="p-4 sm:p-6">
                 <div className="flex items-start mb-2 sm:mb-4">
-                  <Scale className="text-indigo-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.comparisons}</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[5]}"</p>
+                  <Scale className={`text-indigo-600 text-lg sm:text-xl mt-1 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2 sm:ml-3' : 'mr-2 sm:mr-3'}`} />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base leading-tight break-words">{currentContent.questionTitles.comparisons}</h4>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed break-words">"{currentContent.examples.cards[5]}"</p>
                   </div>
                 </div>
               </CardContent>
