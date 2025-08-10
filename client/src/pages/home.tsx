@@ -47,6 +47,9 @@ export default function Home() {
               <div className="flex items-center">
                 <Receipt className="text-primary text-xl sm:text-2xl ml-1 sm:ml-2" />
                 <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">בוט סריקת קבלות</span>
+                <span className="bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold mr-2 animate-pulse">
+                  BETA
+                </span>
               </div>
             </div>
             
@@ -92,12 +95,7 @@ export default function Home() {
         </div>
         <div className="relative z-10">
           <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
-            {/* BETA Badge */}
-            <div className="flex justify-center mb-6 sm:mb-8">
-              <div className="bg-orange-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg animate-pulse border-2 border-orange-400">
-                🧪 גרסת BETA
-              </div>
-            </div>
+
             <div className="grid lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center">
               <div className="text-center lg:text-right order-2 lg:order-1">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-4 sm:mb-6">
