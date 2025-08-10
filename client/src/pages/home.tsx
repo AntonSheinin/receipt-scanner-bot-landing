@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-neutral-50">
       {/* Navigation */}
-      <nav className="bg-white shadow-sm border-b border-neutral-200 sticky top-0 z-50">
+      <nav className="bg-neutral-100 shadow-sm border-b border-neutral-300 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
@@ -72,7 +72,7 @@ export default function Home() {
           
           {/* Mobile/Tablet Menu */}
           {mobileMenuOpen && (
-            <div className="lg:hidden py-3 sm:py-4 border-t border-neutral-200 bg-white">
+            <div className="lg:hidden py-3 sm:py-4 border-t border-neutral-300 bg-neutral-100">
               <div className="flex flex-col space-y-2">
                 <button onClick={() => scrollToSection('features')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">תכונות</button>
                 <button onClick={() => scrollToSection('how-it-works')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">איך זה עובד</button>
