@@ -55,9 +55,9 @@ export default function Home() {
             
             <div className="hidden lg:flex items-center gap-2 lg:gap-3 xl:gap-4">
               <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">תכונות</button>
-              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-green-500 hover:bg-green-600 active:bg-green-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">איך זה עובד</button>
-              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base text-white bg-purple-500 hover:bg-purple-600 active:bg-purple-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">דוגמאות</button>
-              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">צור קשר</button>
+              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">איך זה עובד</button>
+              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">דוגמאות</button>
+              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">צור קשר</button>
             </div>
             
             <Button
@@ -75,9 +75,9 @@ export default function Home() {
             <div className="lg:hidden py-3 sm:py-4 border-t border-neutral-200 bg-white">
               <div className="flex flex-col space-y-2">
                 <button onClick={() => scrollToSection('features')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">תכונות</button>
-                <button onClick={() => scrollToSection('how-it-works')} className="text-right text-sm sm:text-base text-white bg-green-500 hover:bg-green-600 active:bg-green-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">איך זה עובד</button>
-                <button onClick={() => scrollToSection('examples')} className="text-right text-sm sm:text-base text-white bg-purple-500 hover:bg-purple-600 active:bg-purple-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">דוגמאות</button>
-                <button onClick={() => scrollToSection('contact')} className="text-right text-sm sm:text-base text-white bg-indigo-500 hover:bg-indigo-600 active:bg-indigo-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">צור קשר</button>
+                <button onClick={() => scrollToSection('how-it-works')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">איך זה עובד</button>
+                <button onClick={() => scrollToSection('examples')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">דוגמאות</button>
+                <button onClick={() => scrollToSection('contact')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">צור קשר</button>
               </div>
             </div>
           )}
