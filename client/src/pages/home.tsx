@@ -106,15 +106,15 @@ export default function Home() {
                   סרוק קבלות עם המצלמה, קבל ניתוח מפורט ושאל שאלות חכמות על ההוצאות שלך
                 </p>
                 
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start max-w-md mx-auto lg:mx-0">
-                  <Button size="lg" className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start max-w-lg mx-auto lg:mx-0">
+                  <Button size="lg" className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105 flex-1 sm:w-48">
                     <Smartphone className="ml-2 w-5 h-5 sm:w-6 sm:h-6" />
                     התחל עכשיו בטלגרם
                   </Button>
                   <Button 
                     variant="outline" 
                     size="lg" 
-                    className="bg-white/10 hover:bg-white/20 text-white border-white/20 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200"
+                    className="bg-white/10 hover:bg-white/20 text-white border-white/20 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 flex-1 sm:w-48"
                     onClick={() => scrollToSection('how-it-works')}
                   >
                     איך זה עובד?
