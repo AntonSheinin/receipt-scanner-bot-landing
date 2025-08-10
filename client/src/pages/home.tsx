@@ -37,6 +37,231 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState("עב");
 
+  // Language content
+  const content = {
+    "עב": {
+      direction: "rtl",
+      title: "בוט סריקת קבלות",
+      subtitle: "הפוך את מעקב ההוצאות שלך לחוויה פשוטה וחכמה",
+      description: "סרוק קבלות בעברית בקלות, קבל תובנות על הוצאותיך, ושאל שאלות חכמות על הרגלי הקנייה שלך",
+      nav: {
+        features: "תכונות",
+        howItWorks: "איך זה עובד",
+        examples: "דוגמאות",
+        contact: "צור קשר"
+      },
+      buttons: {
+        startBot: "התחל עם הבוט",
+        learnMore: "למד עוד"
+      },
+      features: {
+        title: "תכונות חכמות לניהול הוצאות",
+        ocr: {
+          title: "זיהוי טקסט מתקדם",
+          description: "סריקה מדויקת של קבלות בעברית עם טכנולוגיית OCR מתקדמת"
+        },
+        insights: {
+          title: "תובנות חכמות",
+          description: "ניתוח הוצאות אוטומטי עם המלצות להתייעלות פיננסית"
+        },
+        questions: {
+          title: "שאלות טבעיות",
+          description: "שאל שאלות כמו 'כמה הוצאתי על אוכל החודש?' וקבל תשובות מיידיות"
+        }
+      },
+      howItWorks: {
+        title: "איך זה עובד?",
+        steps: [
+          {
+            title: "צלם קבלה",
+            description: "פשוט צלם את הקבלה שלך דרך הבוט בטלגרם"
+          },
+          {
+            title: "זיהוי אוטומטי",
+            description: "הבוט יזהה ויחלץ את המידע מהקבלה באופן אוטומטי"
+          },
+          {
+            title: "שאל שאלות",
+            description: "שאל שאלות על ההוצאות שלך וקבל תשובות מפורטות"
+          }
+        ]
+      },
+      examples: {
+        title: "דוגמאות לשאלות שאפשר לשאול",
+        questions: [
+          "כמה הוצאתי על אוכל בחודש הזה?",
+          "איפה הכי זול לקנות חלב?",
+          "מה הממוצע שלי על קניות שבועיות?",
+          "באיזה חנות קניתי הכי הרבה השנה?"
+        ]
+      },
+      cta: {
+        title: "מוכן להתחיל?",
+        description: "הצטרף לאלפי משתמשים שכבר חוסכים זמן וכסף",
+        button: "התחל עכשיו"
+      },
+      contact: {
+        title: "צור קשר",
+        name: "שם מלא",
+        email: "אימייל",
+        message: "הודעה",
+        submit: "שלח הודעה"
+      },
+      footer: {
+        description: "בוט טלגרם מתקדם לסריקת קבלות וניתוח הוצאות",
+        copyright: "© 2025 בוט סריקת קבלות. כל הזכויות שמורות."
+      }
+    },
+    "EN": {
+      direction: "ltr",
+      title: "Receipt Scanning Bot",
+      subtitle: "Transform your expense tracking into a simple and smart experience",
+      description: "Easily scan Hebrew receipts, get insights about your expenses, and ask smart questions about your shopping habits",
+      nav: {
+        features: "Features",
+        howItWorks: "How It Works",
+        examples: "Examples",
+        contact: "Contact"
+      },
+      buttons: {
+        startBot: "Start with Bot",
+        learnMore: "Learn More"
+      },
+      features: {
+        title: "Smart Features for Expense Management",
+        ocr: {
+          title: "Advanced Text Recognition",
+          description: "Accurate scanning of Hebrew receipts with advanced OCR technology"
+        },
+        insights: {
+          title: "Smart Insights",
+          description: "Automatic expense analysis with recommendations for financial optimization"
+        },
+        questions: {
+          title: "Natural Questions",
+          description: "Ask questions like 'How much did I spend on food this month?' and get instant answers"
+        }
+      },
+      howItWorks: {
+        title: "How It Works?",
+        steps: [
+          {
+            title: "Take a Photo",
+            description: "Simply photograph your receipt through the Telegram bot"
+          },
+          {
+            title: "Automatic Recognition",
+            description: "The bot will automatically identify and extract information from the receipt"
+          },
+          {
+            title: "Ask Questions",
+            description: "Ask questions about your expenses and get detailed answers"
+          }
+        ]
+      },
+      examples: {
+        title: "Example Questions You Can Ask",
+        questions: [
+          "How much did I spend on food this month?",
+          "Where is the cheapest place to buy milk?",
+          "What's my average for weekly shopping?",
+          "Which store did I shop at most this year?"
+        ]
+      },
+      cta: {
+        title: "Ready to Start?",
+        description: "Join thousands of users already saving time and money",
+        button: "Start Now"
+      },
+      contact: {
+        title: "Contact Us",
+        name: "Full Name",
+        email: "Email",
+        message: "Message",
+        submit: "Send Message"
+      },
+      footer: {
+        description: "Advanced Telegram bot for receipt scanning and expense analysis",
+        copyright: "© 2025 Receipt Scanning Bot. All rights reserved."
+      }
+    },
+    "РУ": {
+      direction: "ltr",
+      title: "Бот Сканирования Чеков",
+      subtitle: "Превратите отслеживание расходов в простой и умный опыт",
+      description: "Легко сканируйте чеки на иврите, получайте информацию о ваших расходах и задавайте умные вопросы о ваших покупательских привычках",
+      nav: {
+        features: "Функции",
+        howItWorks: "Как Работает",
+        examples: "Примеры",
+        contact: "Контакт"
+      },
+      buttons: {
+        startBot: "Начать с Ботом",
+        learnMore: "Узнать Больше"
+      },
+      features: {
+        title: "Умные Функции для Управления Расходами",
+        ocr: {
+          title: "Продвинутое Распознавание Текста",
+          description: "Точное сканирование чеков на иврите с помощью передовой технологии OCR"
+        },
+        insights: {
+          title: "Умная Аналитика",
+          description: "Автоматический анализ расходов с рекомендациями для финансовой оптимизации"
+        },
+        questions: {
+          title: "Естественные Вопросы",
+          description: "Задавайте вопросы вроде 'Сколько я потратил на еду в этом месяце?' и получайте мгновенные ответы"
+        }
+      },
+      howItWorks: {
+        title: "Как Это Работает?",
+        steps: [
+          {
+            title: "Сфотографируйте Чек",
+            description: "Просто сфотографируйте ваш чек через бота в Telegram"
+          },
+          {
+            title: "Автоматическое Распознавание",
+            description: "Бот автоматически определит и извлечет информацию из чека"
+          },
+          {
+            title: "Задавайте Вопросы",
+            description: "Задавайте вопросы о ваших расходах и получайте подробные ответы"
+          }
+        ]
+      },
+      examples: {
+        title: "Примеры Вопросов, Которые Можно Задать",
+        questions: [
+          "Сколько я потратил на еду в этом месяце?",
+          "Где самое дешевое место для покупки молока?",
+          "Какой у меня средний чек за недельные покупки?",
+          "В каком магазине я покупал больше всего в этом году?"
+        ]
+      },
+      cta: {
+        title: "Готовы Начать?",
+        description: "Присоединяйтесь к тысячам пользователей, которые уже экономят время и деньги",
+        button: "Начать Сейчас"
+      },
+      contact: {
+        title: "Свяжитесь с Нами",
+        name: "Полное Имя",
+        email: "Электронная Почта",
+        message: "Сообщение",
+        submit: "Отправить Сообщение"
+      },
+      footer: {
+        description: "Продвинутый Telegram бот для сканирования чеков и анализа расходов",
+        copyright: "© 2025 Бот Сканирования Чеков. Все права защищены."
+      }
+    }
+  };
+
+  const currentContent = content[currentLanguage as keyof typeof content];
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -46,7 +271,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50" dir={currentContent.direction}>
       {/* Navigation */}
       <nav className="bg-gray-300 shadow-sm border-b border-neutral-400 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
@@ -54,7 +279,7 @@ export default function Home() {
             <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
               <div className="flex items-center">
                 <Receipt className="text-primary text-xl sm:text-2xl ml-1 sm:ml-2" />
-                <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">בוט סריקת קבלות</span>
+                <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">{currentContent.title}</span>
                 <span className="bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold mr-2 animate-pulse">
                   BETA
                 </span>
@@ -62,10 +287,10 @@ export default function Home() {
             </div>
             
             <div className="hidden lg:flex items-center gap-2 lg:gap-3 xl:gap-4">
-              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">תכונות</button>
-              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">איך זה עובד</button>
-              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">דוגמאות</button>
-              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">צור קשר</button>
+              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.features}</button>
+              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.howItWorks}</button>
+              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.examples}</button>
+              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.contact}</button>
               
               {/* Language Selector - moved to left side */}
               <div className="flex items-center bg-white rounded-lg border border-neutral-300 overflow-hidden">
@@ -106,10 +331,10 @@ export default function Home() {
           {mobileMenuOpen && (
             <div className="lg:hidden py-3 sm:py-4 border-t border-neutral-400 bg-gray-300">
               <div className="flex flex-col space-y-2">
-                <button onClick={() => scrollToSection('features')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">תכונות</button>
-                <button onClick={() => scrollToSection('how-it-works')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">איך זה עובד</button>
-                <button onClick={() => scrollToSection('examples')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">דוגמאות</button>
-                <button onClick={() => scrollToSection('contact')} className="text-right text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium">צור קשר</button>
+                <button onClick={() => scrollToSection('features')} className={`text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.features}</button>
+                <button onClick={() => scrollToSection('how-it-works')} className={`text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.howItWorks}</button>
+                <button onClick={() => scrollToSection('examples')} className={`text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.examples}</button>
+                <button onClick={() => scrollToSection('contact')} className={`text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.contact}</button>
                 
                 {/* Mobile Language Selector */}
                 <div className="pt-2 border-t border-neutral-300">
@@ -155,18 +380,18 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
 
             <div className="grid lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center">
-              <div className="text-center lg:text-right order-2 lg:order-1">
+              <div className={`text-center ${currentContent.direction === 'rtl' ? 'lg:text-right' : 'lg:text-left'} order-2 lg:order-1`}>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight mb-4 sm:mb-6 text-white drop-shadow-lg">
-                  תובנות חכמות על
-                  <span className="text-orange-300 block font-black">ההוצאות שלך</span>
+                  {currentContent.subtitle.split(' ').slice(0, 3).join(' ')}
+                  <span className="text-orange-300 block font-black">{currentContent.subtitle.split(' ').slice(3).join(' ')}</span>
                 </h1>
                 <p className="text-lg sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl text-white mb-6 sm:mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-bold drop-shadow-md">
-                  סרוק קבלות עם המצלמה, קבל ניתוח מפורט ושאל שאלות חכמות על ההוצאות שלך
+                  {currentContent.description}
                 </p>
                 
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start max-w-lg mx-auto lg:mx-0">
+                <div className={`flex flex-col sm:flex-row gap-3 sm:gap-4 ${currentContent.direction === 'rtl' ? 'justify-center lg:justify-start' : 'justify-center lg:justify-start'} max-w-lg mx-auto lg:mx-0`}>
                   <Button size="lg" className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105 flex-1 sm:w-48">
-                    התחל עכשיו בטלגרם
+                    {currentContent.buttons.startBot}
                   </Button>
                   <Button 
                     variant="outline" 
@@ -174,7 +399,7 @@ export default function Home() {
                     className="bg-white/10 hover:bg-white/20 text-white border-white/20 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 flex-1 sm:w-48"
                     onClick={() => scrollToSection('how-it-works')}
                   >
-                    איך זה עובד?
+                    {currentContent.buttons.learnMore}
                   </Button>
                 </div>
               </div>
@@ -213,10 +438,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-12 md:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
-              למה לבחור בבוט שלנו?
+              {currentContent.features.title}
             </h2>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600 max-w-4xl mx-auto leading-relaxed">
-              טכנולוגיה מתקדמת של זיהוי טקסט ובינה מלאכותית למתן תובנות מדויקות על ההוצאות שלך
+              {currentContent.features.ocr.description}
             </p>
           </div>
           
@@ -226,9 +451,9 @@ export default function Home() {
                 <div className="bg-primary p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <Camera className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">סריקה מהירה ומדויקת</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.ocr.title}</h3>
                 <p className="text-sm sm:text-base text-neutral-600 flex-grow">
-                  צלם את הקבלה והבוט יזהה אוטומטית את כל הפרטים: מוצרים, מחירים, תאריך ומיקום החנות
+                  {currentContent.features.ocr.description}
                 </p>
               </CardContent>
             </Card>
@@ -238,9 +463,9 @@ export default function Home() {
                 <div className="bg-secondary p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <Database className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">שמירה חכמה של נתונים</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.insights.title}</h3>
                 <p className="text-sm sm:text-base text-neutral-600 flex-grow">
-                  כל הקבלות נשמרות בצורה מאורגנת ונגישה, עם קטגוריזציה אוטומטית של מוצרים והוצאות
+                  {currentContent.features.insights.description}
                 </p>
               </CardContent>
             </Card>
@@ -250,9 +475,9 @@ export default function Home() {
                 <div className="bg-accent p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <MessageCircle className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">שאלות בשפה טבעית</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.questions.title}</h3>
                 <p className="text-sm sm:text-base text-neutral-600 flex-grow">
-                  שאל את הבוט כל שאלה על ההוצאות שלך בעברית והוא יענה על סמך הנתונים שנאספו
+                  {currentContent.features.questions.description}
                 </p>
               </CardContent>
             </Card>
@@ -298,10 +523,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-12 md:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
-              איך זה עובד?
+              {currentContent.howItWorks.title}
             </h2>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
-              תהליך פשוט בשלושה שלבים לקבלת תובנות על ההוצאות שלך
+              {currentContent.howItWorks.steps[0].description}
             </p>
           </div>
           
@@ -320,9 +545,9 @@ export default function Home() {
                 alt="סריקת קבלה עברית עם הטלפון" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
-              <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">צלם את הקבלה</h3>
+              <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.howItWorks.steps[0].title}</h3>
               <p className="text-sm sm:text-base text-neutral-600">
-                פתח את הבוט בטלגרם וצלם את הקבלה עם המצלמה או שלח תמונה קיימת
+                {currentContent.howItWorks.steps[0].description}
               </p>
             </div>
             
@@ -340,9 +565,9 @@ export default function Home() {
                 alt="עיבוד וזיהוי טקסט עברי" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
-              <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">הבוט מזהה ושומר</h3>
+              <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.howItWorks.steps[1].title}</h3>
               <p className="text-sm sm:text-base text-neutral-600">
-                הבוט מזהה את כל הפרטים מהקבלה ושומר אותם בבסיס הנתונים האישי שלך
+                {currentContent.howItWorks.steps[1].description}
               </p>
             </div>
             
@@ -357,9 +582,9 @@ export default function Home() {
                 alt="ממשק טלגרם עברי לשאלות ותשובות" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
-              <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">שאל וקבל תובנות</h3>
+              <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.howItWorks.steps[2].title}</h3>
               <p className="text-sm sm:text-base text-neutral-600">
-                שאל את הבוט שאלות על ההוצאות שלך וקבל תשובות מפורטות ומדויקות
+                {currentContent.howItWorks.steps[2].description}
               </p>
             </div>
           </div>
@@ -380,10 +605,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-12 md:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
-              דוגמאות לשאלות שתוכל לשאול
+              {currentContent.examples.title}
             </h2>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
-              הבוט יכול לענות על מגוון רחב של שאלות על ההוצאות שלך
+              {currentContent.examples.questions[0]}
             </p>
           </div>
           
