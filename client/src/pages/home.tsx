@@ -386,9 +386,9 @@ export default function Home() {
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
               <div className="flex items-center">
-                <Receipt className="text-primary text-xl sm:text-2xl ml-1 sm:ml-2" />
+                <Receipt className={`text-primary text-xl sm:text-2xl ${currentContent.direction === 'rtl' ? 'ml-1 sm:ml-2' : 'mr-1 sm:mr-2'}`} />
                 <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">{currentContent.title}</span>
-                <span className="bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold mr-2 animate-pulse">
+                <span className={`bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold animate-pulse ${currentContent.direction === 'rtl' ? 'mr-2' : 'ml-2'}`}>
                   BETA
                 </span>
               </div>
