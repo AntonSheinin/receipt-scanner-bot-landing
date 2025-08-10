@@ -4,7 +4,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Heart, Gift } from "lucide-react";
 
-export default function DonateButton() {
+interface DonateButtonProps {
+  language: string;
+}
+
+export default function DonateButton({ language }: DonateButtonProps) {
   const [selectedAmount, setSelectedAmount] = useState("10.00");
   const [customAmount, setCustomAmount] = useState("");
   const [showPayPal, setShowPayPal] = useState(false);
@@ -30,24 +34,63 @@ export default function DonateButton() {
 
   const currentAmount = customAmount || selectedAmount;
 
+  // Translation content
+  const translations = {
+    "עב": {
+      direction: "rtl",
+      title: "תמיכה בפרויקט",
+      description: "אם הבוט עוזר לך, נשמח לתמיכה שלך",
+      selectAmount: "בחר סכום לתרומה:",
+      customAmount: "סכום אחר...",
+      donateButton: "תרום",
+      donationOf: "תרומה של",
+      completePayment: "השלם את התשלום דרך PayPal:",
+      backToAmount: "חזור לבחירת סכום"
+    },
+    "EN": {
+      direction: "ltr",
+      title: "Support the Project",
+      description: "If the bot helps you, we'd appreciate your support",
+      selectAmount: "Select donation amount:",
+      customAmount: "Custom amount...",
+      donateButton: "Donate",
+      donationOf: "Donation of",
+      completePayment: "Complete payment through PayPal:",
+      backToAmount: "Back to amount selection"
+    },
+    "РУ": {
+      direction: "ltr",
+      title: "Поддержать Проект",
+      description: "Если бот помогает вам, мы будем благодарны за вашу поддержку",
+      selectAmount: "Выберите сумму пожертвования:",
+      customAmount: "Другая сумма...",
+      donateButton: "Пожертвовать",
+      donationOf: "Пожертвование",
+      completePayment: "Завершите платеж через PayPal:",
+      backToAmount: "Вернуться к выбору суммы"
+    }
+  };
+
+  const currentLang = translations[language as keyof typeof translations] || translations["עב"];
+
   return (
     <Card className="bg-neutral-50 border border-neutral-200 shadow-sm">
       <CardContent className="p-6 sm:p-8">
         <div className="text-center mb-6">
           <div className="flex items-center justify-center mb-3">
-            <Heart className="text-neutral-500 text-lg ml-2" />
-            <h4 className="text-lg font-medium text-neutral-700">תמיכה בפרויקט</h4>
+            <Heart className={`text-neutral-500 text-lg ${currentLang.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+            <h4 className="text-lg font-medium text-neutral-700">{currentLang.title}</h4>
           </div>
           <p className="text-neutral-600 text-sm">
-            אם הבוט עוזר לך, נשמח לתמיכה שלך
+            {currentLang.description}
           </p>
         </div>
 
         {!showPayPal ? (
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-neutral-700 mb-2 text-right">
-                בחר סכום לתרומה:
+              <label className={`block text-sm font-medium text-neutral-700 mb-2 ${currentLang.direction === 'rtl' ? 'text-right' : 'text-left'}`}>
+                {currentLang.selectAmount}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
                 {predefinedAmounts.map((amount) => (
@@ -68,12 +111,12 @@ export default function DonateButton() {
                   type="number"
                   step="0.01"
                   min="1"
-                  placeholder="סכום אחר..."
+                  placeholder={currentLang.customAmount}
                   value={customAmount}
                   onChange={handleCustomAmountChange}
-                  className="w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent text-right"
+                  className={`w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent ${currentLang.direction === 'rtl' ? 'text-right' : 'text-left'}`}
                 />
-                <span className="absolute left-3 top-2 text-neutral-500">$</span>
+                <span className={`absolute top-2 text-neutral-500 ${currentLang.direction === 'rtl' ? 'left-3' : 'right-3'}`}>$</span>
               </div>
             </div>
 
@@ -82,18 +125,18 @@ export default function DonateButton() {
               disabled={!currentAmount || parseFloat(currentAmount) <= 0}
               className="w-full bg-neutral-600 hover:bg-neutral-700 text-white py-2 text-sm font-normal"
             >
-              <Gift className="ml-2 w-4 h-4" />
-              תרום ${currentAmount || "0.00"}
+              <Gift className={`w-4 h-4 ${currentLang.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+              {currentLang.donateButton} ${currentAmount || "0.00"}
             </Button>
           </div>
         ) : (
           <div className="space-y-4">
             <div className="text-center">
               <p className="text-lg font-medium text-neutral-800 mb-2">
-                תרומה של ${currentAmount}
+                {currentLang.donationOf} ${currentAmount}
               </p>
               <p className="text-sm text-neutral-600 mb-4">
-                השלם את התשלום דרך PayPal:
+                {currentLang.completePayment}
               </p>
             </div>
             
@@ -110,7 +153,7 @@ export default function DonateButton() {
               onClick={() => setShowPayPal(false)}
               className="w-full"
             >
-              חזור לבחירת סכום
+              {currentLang.backToAmount}
             </Button>
           </div>
         )}

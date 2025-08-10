@@ -914,7 +914,7 @@ export default function Home() {
                   {currentContent.contact.donateDescription}
                 </p>
               </div>
-              <DonateButton />
+              <DonateButton language={currentLanguage} />
             </div>
           </div>
         </div>
