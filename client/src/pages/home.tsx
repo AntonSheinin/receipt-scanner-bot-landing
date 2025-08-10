@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import DonateButton from "@/components/DonateButton";
 import { 
   Receipt, 
   Camera, 
@@ -53,6 +54,7 @@ export default function Home() {
               <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">תכונות</button>
               <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">איך זה עובד</button>
               <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">דוגמאות</button>
+              <button onClick={() => scrollToSection('donate')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">תמיכה</button>
               <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">צור קשר</button>
             </div>
             
@@ -73,6 +75,7 @@ export default function Home() {
                 <button onClick={() => scrollToSection('features')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">תכונות</button>
                 <button onClick={() => scrollToSection('how-it-works')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">איך זה עובד</button>
                 <button onClick={() => scrollToSection('examples')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">דוגמאות</button>
+                <button onClick={() => scrollToSection('donate')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">תמיכה</button>
                 <button onClick={() => scrollToSection('contact')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">צור קשר</button>
               </div>
             </div>
@@ -485,6 +488,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Donate Section */}
+      <section id="donate" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
+        <div className="max-w-2xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+          <div className="text-center mb-8 sm:mb-10 md:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
+              תמיכה בפרויקט
+            </h2>
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
+              עזור לנו להמשיך לפתח ולשפר את הבוט עבורך
+            </p>
+          </div>
+          
+          <DonateButton />
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-neutral-800 text-white py-8 sm:py-10 md:py-12">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
@@ -505,6 +524,7 @@ export default function Home() {
                 <li><button onClick={() => scrollToSection('features')} className="hover:text-white transition-colors text-right w-full">תכונות</button></li>
                 <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-white transition-colors text-right w-full">איך זה עובד</button></li>
                 <li><button onClick={() => scrollToSection('examples')} className="hover:text-white transition-colors text-right w-full">דוגמאות</button></li>
+                <li><button onClick={() => scrollToSection('donate')} className="hover:text-white transition-colors text-right w-full">תמיכה</button></li>
                 <li><button onClick={() => scrollToSection('contact')} className="hover:text-white transition-colors text-right w-full">צור קשר</button></li>
               </ul>
             </div>
