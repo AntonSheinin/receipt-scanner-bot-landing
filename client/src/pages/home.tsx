@@ -52,7 +52,22 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
-              {/* Language Selector - moved to far left */}
+              <div className="flex items-center">
+                <Receipt className="text-primary text-xl sm:text-2xl ml-1 sm:ml-2" />
+                <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">בוט סריקת קבלות</span>
+                <span className="bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold mr-2 animate-pulse">
+                  BETA
+                </span>
+              </div>
+            </div>
+            
+            <div className="hidden lg:flex items-center gap-2 lg:gap-3 xl:gap-4">
+              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">תכונות</button>
+              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">איך זה עובד</button>
+              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">דוגמאות</button>
+              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">צור קשר</button>
+              
+              {/* Language Selector - moved to left side */}
               <div className="flex items-center bg-white rounded-lg border border-neutral-300 overflow-hidden">
                 <button 
                   onClick={() => setCurrentLanguage("עב")} 
@@ -75,21 +90,6 @@ export default function Home() {
                   EN
                 </button>
               </div>
-              
-              <div className="flex items-center">
-                <Receipt className="text-primary text-xl sm:text-2xl ml-1 sm:ml-2" />
-                <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">בוט סריקת קבלות</span>
-                <span className="bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold mr-2 animate-pulse">
-                  BETA
-                </span>
-              </div>
-            </div>
-            
-            <div className="hidden lg:flex items-center gap-2 lg:gap-3 xl:gap-4">
-              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">תכונות</button>
-              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">איך זה עובד</button>
-              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">דוגמאות</button>
-              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">צור קשר</button>
             </div>
             
             <Button
