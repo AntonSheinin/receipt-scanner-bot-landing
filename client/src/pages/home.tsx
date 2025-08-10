@@ -67,6 +67,14 @@ export default function Home() {
         questions: {
           title: "שאלות טבעיות",
           description: "שאל שאלות כמו 'כמה הוצאתי על אוכל החודש?' וקבל תשובות מיידיות"
+        },
+        privacy: {
+          title: "פרטיות ואבטחה",
+          description: "הנתונים שלך מוצפנים ומאובטחים, רק אתה יכול לגשת למידע הפיננסי שלך"
+        },
+        accessibility: {
+          title: "נוח ונגיש",
+          description: "עובד ישירות בטלגרם - אין צורך להוריד אפליקציה נוספת או להירשם"
         }
       },
       howItWorks: {
@@ -168,6 +176,14 @@ export default function Home() {
         questions: {
           title: "Natural Questions",
           description: "Ask questions like 'How much did I spend on food this month?' and get instant answers"
+        },
+        privacy: {
+          title: "Privacy & Security",
+          description: "Your data is encrypted and secure, only you can access your financial information"
+        },
+        accessibility: {
+          title: "Easy & Accessible",
+          description: "Works directly in Telegram - no need to download another app or register"
         }
       },
       howItWorks: {
@@ -269,6 +285,14 @@ export default function Home() {
         questions: {
           title: "Естественные Вопросы",
           description: "Задавайте вопросы вроде 'Сколько я потратил на еду в этом месяце?' и получайте мгновенные ответы"
+        },
+        privacy: {
+          title: "Конфиденциальность и Безопасность",
+          description: "Ваши данные зашифрованы и защищены, только вы можете получить доступ к вашей финансовой информации"
+        },
+        accessibility: {
+          title: "Удобно и Доступно",
+          description: "Работает прямо в Telegram - не нужно скачивать другое приложение или регистрироваться"
         }
       },
       howItWorks: {
@@ -571,9 +595,9 @@ export default function Home() {
                 <div className="bg-red-600 p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <Shield className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">פרטיות ואבטחה</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.privacy.title}</h3>
                 <p className="text-sm sm:text-base text-neutral-600 flex-grow">
-                  הנתונים שלך מוצפנים ומאובטחים, רק אתה יכול לגשת למידע הפיננסי שלך
+                  {currentContent.features.privacy.description}
                 </p>
               </CardContent>
             </Card>
@@ -583,9 +607,9 @@ export default function Home() {
                 <div className="bg-indigo-600 p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <Smartphone className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">נוח ונגיש</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.accessibility.title}</h3>
                 <p className="text-sm sm:text-base text-neutral-600 flex-grow">
-                  עובד ישירות בטלגרם - אין צורך להוריד אפליקציה נוספת או להירשם
+                  {currentContent.features.accessibility.description}
                 </p>
               </CardContent>
             </Card>
