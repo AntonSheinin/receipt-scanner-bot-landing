@@ -531,8 +531,8 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-neutral-800 text-white py-8 sm:py-10 md:py-12">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+      <footer className="bg-neutral-800 text-white py-6 sm:py-8 md:py-10">
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             <div className="sm:col-span-2 lg:col-span-2">
               <div className="flex items-center mb-3 sm:mb-4">
@@ -553,7 +553,7 @@ export default function Home() {
           </div>
           
           <div className="border-t border-neutral-700 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-neutral-400">
-            <p className="text-xs sm:text-sm">&copy; 2024 בוט סריקת קבלות. כל הזכויות שמורות.</p>
+            <p className="text-xs sm:text-sm">&copy; 2025 בוט סריקת קבלות. כל הזכויות שמורות.</p>
           </div>
         </div>
       </footer>
