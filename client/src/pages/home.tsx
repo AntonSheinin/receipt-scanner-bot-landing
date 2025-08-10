@@ -93,6 +93,14 @@ export default function Home() {
           "איפה הכי זול לקנות חלב?",
           "מה הממוצע שלי על קניות שבועיות?",
           "באיזה חנות קניתי הכי הרבה השנה?"
+        ],
+        cards: [
+          "כמה הוצאתי על מזון בחודש הקודם?",
+          "איפה החלב הכי זול שקניתי?",
+          "מה הקטגוריה שהוצאתי עליה הכי הרבה השנה?",
+          "מה הממוצע השבועי של ההוצאות שלי?",
+          "הראה לי את כל הפעמים שקניתי תפוחים",
+          "באיזה חנות אני חוסך הכי הרבה כסף?"
         ]
       },
       cta: {
@@ -166,6 +174,14 @@ export default function Home() {
           "Where is the cheapest place to buy milk?",
           "What's my average for weekly shopping?",
           "Which store did I shop at most this year?"
+        ],
+        cards: [
+          "How much did I spend on food last month?",
+          "Where did I buy the cheapest milk?",
+          "Which category did I spend the most on this year?",
+          "What's my weekly average expenses?",
+          "Show me all the times I bought apples",
+          "Which store saves me the most money?"
         ]
       },
       cta: {
@@ -239,6 +255,14 @@ export default function Home() {
           "Где самое дешевое место для покупки молока?",
           "Какой у меня средний чек за недельные покупки?",
           "В каком магазине я покупал больше всего в этом году?"
+        ],
+        cards: [
+          "Сколько я потратил на еду в прошлом месяце?",
+          "Где я покупал самое дешевое молоко?",
+          "На какую категорию я потратил больше всего в этом году?",
+          "Какой у меня средний недельный расход?",
+          "Покажи мне все случаи, когда я покупал яблоки",
+          "В каком магазине я экономлю больше всего денег?"
         ]
       },
       cta: {
@@ -608,7 +632,7 @@ export default function Home() {
               {currentContent.examples.title}
             </h2>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
-              {currentContent.examples.questions[0]}
+              {currentContent.direction === 'rtl' ? 'הבוט יכול לענות על מגוון רחב של שאלות על ההוצאות שלך' : (currentContent.direction === 'ltr' && currentLanguage === 'РУ' ? 'Бот может отвечать на широкий спектр вопросов о ваших расходах' : 'The bot can answer a wide range of questions about your expenses')}
             </p>
           </div>
           
@@ -619,7 +643,7 @@ export default function Home() {
                   <MessageCircle className="text-primary text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
                     <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">שאלות על זמן</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"כמה הוצאתי על מזון בחודש הקודם?"</p>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[0]}"</p>
                   </div>
                 </div>
               </CardContent>
@@ -631,7 +655,7 @@ export default function Home() {
                   <MapPin className="text-secondary text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
                     <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">שאלות על מיקום</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"איפה החלב הכי זול שקניתי?"</p>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[1]}"</p>
                   </div>
                 </div>
               </CardContent>
@@ -643,7 +667,7 @@ export default function Home() {
                   <Tags className="text-accent text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
                     <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">שאלות על קטגוריות</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"מה הקטגוריה שהוצאתי עליה הכי הרבה השנה?"</p>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[2]}"</p>
                   </div>
                 </div>
               </CardContent>
@@ -655,7 +679,7 @@ export default function Home() {
                   <TrendingUp className="text-purple-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
                     <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">שאלות סטטיסטיות</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"מה הממוצע השבועי של ההוצאות שלי?"</p>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[3]}"</p>
                   </div>
                 </div>
               </CardContent>
@@ -667,7 +691,7 @@ export default function Home() {
                   <Search className="text-red-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
                     <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">חיפוש מוצרים</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"הראה לי את כל הפעמים שקניתי תפוחים"</p>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[4]}"</p>
                   </div>
                 </div>
               </CardContent>
@@ -679,7 +703,7 @@ export default function Home() {
                   <Scale className="text-indigo-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
                     <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">השוואות</h4>
-                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"באיזה חנות אני חוסך הכי הרבה כסף?"</p>
+                    <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[5]}"</p>
                   </div>
                 </div>
               </CardContent>
@@ -701,16 +725,16 @@ export default function Home() {
         <div className="relative z-10">
         <div className="max-w-4xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 text-center">
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">
-            מוכן להתחיל לחסוך ולהכיר את ההוצאות שלך?
+            {currentContent.cta.title}
           </h2>
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-blue-100 mb-6 sm:mb-8 leading-relaxed">
-            הצטרף לאלפי משתמשים שכבר משתמשים בבוט שלנו לניהול חכם של ההוצאות
+            {currentContent.cta.description}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center max-w-md mx-auto">
             <Button size="lg" className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105">
-              <Smartphone className="ml-2 w-5 h-5 sm:w-6 sm:h-6" />
-              פתח את הבוט בטלגרם
+              <Smartphone className={`w-5 h-5 sm:w-6 sm:h-6 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+              {currentContent.cta.button}
             </Button>
             <Button 
               variant="outline" 
@@ -718,7 +742,7 @@ export default function Home() {
               className="bg-white/10 hover:bg-white/20 text-white border-white/20 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200"
               onClick={() => scrollToSection('contact')}
             >
-              יש לך שאלות? צור קשר
+              {currentContent.nav.contact}
             </Button>
           </div>
           
@@ -753,10 +777,10 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-10 md:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
-              צור קשר
+              {currentContent.contact.title}
             </h2>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
-              יש לך שאלות או רוצה לתמוך בפרויקט? אנחנו כאן בשבילך
+              Contact us if you have questions or want to support the project
             </p>
           </div>
           
@@ -765,22 +789,22 @@ export default function Home() {
             <div className="order-2 lg:order-1">
               <Card className="shadow-lg">
                 <CardContent className="p-4 sm:p-6 md:p-8">
-                  <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">שלח לנו הודעה</h3>
+                  <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">Send us a message</h3>
                   <form className="space-y-3 sm:space-y-4">
                     <div>
-                      <Label className="block text-sm font-medium text-neutral-700 mb-2">שם מלא</Label>
-                      <Input placeholder="השם שלך" className="text-sm sm:text-base" />
+                      <Label className="block text-sm font-medium text-neutral-700 mb-2">{currentContent.contact.name}</Label>
+                      <Input placeholder={currentContent.contact.name} className="text-sm sm:text-base" />
                     </div>
                     <div>
-                      <Label className="block text-sm font-medium text-neutral-700 mb-2">אימייל</Label>
+                      <Label className="block text-sm font-medium text-neutral-700 mb-2">{currentContent.contact.email}</Label>
                       <Input type="email" placeholder="your@email.com" className="text-sm sm:text-base" />
                     </div>
                     <div>
-                      <Label className="block text-sm font-medium text-neutral-700 mb-2">הודעה</Label>
-                      <Textarea rows={4} placeholder="איך נוכל לעזור לך?" className="text-sm sm:text-base resize-none" />
+                      <Label className="block text-sm font-medium text-neutral-700 mb-2">{currentContent.contact.message}</Label>
+                      <Textarea rows={4} placeholder={currentContent.contact.message} className="text-sm sm:text-base resize-none" />
                     </div>
                     <Button type="submit" className="w-full text-sm sm:text-base py-2 sm:py-3">
-                      שלח הודעה
+                      {currentContent.contact.submit}
                     </Button>
                   </form>
                   
@@ -819,11 +843,11 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             <div className="sm:col-span-2 lg:col-span-2">
               <div className="flex items-center mb-3 sm:mb-4">
-                <Receipt className="text-primary text-xl sm:text-2xl ml-2 flex-shrink-0" />
-                <span className="text-lg sm:text-xl font-bold">בוט סריקת קבלות</span>
+                <Receipt className={`text-primary text-xl sm:text-2xl flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+                <span className="text-lg sm:text-xl font-bold">{currentContent.title}</span>
               </div>
               <p className="text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
-                הבוט החכם לסריקת קבלות ומתן תובנות על ההוצאות. פשוט, מהיר ומאובטח.
+                {currentContent.footer.description}
               </p>
             </div>
             
@@ -836,7 +860,7 @@ export default function Home() {
           </div>
           
           <div className="border-t border-neutral-700 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-neutral-400">
-            <p className="text-xs sm:text-sm">&copy; 2025 בוט סריקת קבלות. כל הזכויות שמורות.</p>
+            <p className="text-xs sm:text-sm">{currentContent.footer.copyright}</p>
           </div>
         </div>
       </footer>
