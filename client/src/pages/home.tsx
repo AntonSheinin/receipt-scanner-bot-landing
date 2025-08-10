@@ -110,14 +110,34 @@ export default function Home() {
       },
       contact: {
         title: "צור קשר",
+        description: "יש לך שאלות או רוצה לתמוך בפרויקט? אנחנו כאן בשבילך",
         name: "שם מלא",
         email: "אימייל",
         message: "הודעה",
-        submit: "שלח הודעה"
+        submit: "שלח הודעה",
+        formTitle: "שלח לנו הודעה",
+        directEmail: "אימייל ישיר",
+        donateTitle: "תמיכה בפרויקט",
+        donateDescription: "עזור לנו להמשיך לפתח ולשפר את הבוט עבורך"
       },
       footer: {
         description: "בוט טלגרם מתקדם לסריקת קבלות וניתוח הוצאות",
-        copyright: "© 2025 בוט סריקת קבלות. כל הזכויות שמורות."
+        copyright: "© 2025 בוט סריקת קבלות. כל הזכויות שמורות.",
+        legal: "משפטי",
+        terms: "תנאי שימוש"
+      },
+      questionTitles: {
+        time: "שאלות על זמן",
+        location: "שאלות על מיקום",
+        categories: "שאלות על קטגוריות",
+        statistics: "שאלות סטטיסטיות",
+        productSearch: "חיפוש מוצרים",
+        comparisons: "השוואות"
+      },
+      ctaFeatures: {
+        free: "בחינם לחלוטין",
+        secure: "מאובטח ופרטי",
+        hebrew: "תמיכה מלאה בעברית"
       }
     },
     "EN": {
@@ -191,14 +211,34 @@ export default function Home() {
       },
       contact: {
         title: "Contact Us",
+        description: "Have questions or want to support the project? We're here for you",
         name: "Full Name",
-        email: "Email",
+        email: "Email", 
         message: "Message",
-        submit: "Send Message"
+        submit: "Send Message",
+        formTitle: "Send us a message",
+        directEmail: "Direct Email",
+        donateTitle: "Support the Project",
+        donateDescription: "Help us continue developing and improving the bot for you"
       },
       footer: {
         description: "Advanced Telegram bot for receipt scanning and expense analysis",
-        copyright: "© 2025 Receipt Scanning Bot. All rights reserved."
+        copyright: "© 2025 Receipt Scanning Bot. All rights reserved.",
+        legal: "Legal",
+        terms: "Terms of Service"
+      },
+      questionTitles: {
+        time: "Time Questions",
+        location: "Location Questions",
+        categories: "Category Questions", 
+        statistics: "Statistical Questions",
+        productSearch: "Product Search",
+        comparisons: "Comparisons"
+      },
+      ctaFeatures: {
+        free: "Completely Free",
+        secure: "Secure and Private",
+        hebrew: "Full Hebrew Support"
       }
     },
     "РУ": {
@@ -272,14 +312,34 @@ export default function Home() {
       },
       contact: {
         title: "Свяжитесь с Нами",
+        description: "Есть вопросы или хотите поддержать проект? Мы здесь для вас",
         name: "Полное Имя",
         email: "Электронная Почта",
         message: "Сообщение",
-        submit: "Отправить Сообщение"
+        submit: "Отправить Сообщение",
+        formTitle: "Отправить Сообщение",
+        directEmail: "Прямая Почта",
+        donateTitle: "Поддержать Проект", 
+        donateDescription: "Помогите нам продолжать разрабатывать и улучшать бота для вас"
       },
       footer: {
         description: "Продвинутый Telegram бот для сканирования чеков и анализа расходов",
-        copyright: "© 2025 Бот Сканирования Чеков. Все права защищены."
+        copyright: "© 2025 Бот Сканирования Чеков. Все права защищены.",
+        legal: "Правовые Вопросы",
+        terms: "Условия Использования"
+      },
+      questionTitles: {
+        time: "Вопросы о Времени",
+        location: "Вопросы о Местоположении", 
+        categories: "Вопросы о Категориях",
+        statistics: "Статистические Вопросы",
+        productSearch: "Поиск Товаров",
+        comparisons: "Сравнения"
+      },
+      ctaFeatures: {
+        free: "Полностью Бесплатно",
+        secure: "Безопасно и Приватно",
+        hebrew: "Полная Поддержка на Русском"
       }
     }
   };
@@ -642,7 +702,7 @@ export default function Home() {
                 <div className="flex items-start mb-2 sm:mb-4">
                   <MessageCircle className="text-primary text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">שאלות על זמן</h4>
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.time}</h4>
                     <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[0]}"</p>
                   </div>
                 </div>
@@ -654,7 +714,7 @@ export default function Home() {
                 <div className="flex items-start mb-2 sm:mb-4">
                   <MapPin className="text-secondary text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">שאלות על מיקום</h4>
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.location}</h4>
                     <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[1]}"</p>
                   </div>
                 </div>
@@ -666,7 +726,7 @@ export default function Home() {
                 <div className="flex items-start mb-2 sm:mb-4">
                   <Tags className="text-accent text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">שאלות על קטגוריות</h4>
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.categories}</h4>
                     <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[2]}"</p>
                   </div>
                 </div>
@@ -678,7 +738,7 @@ export default function Home() {
                 <div className="flex items-start mb-2 sm:mb-4">
                   <TrendingUp className="text-purple-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">שאלות סטטיסטיות</h4>
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.statistics}</h4>
                     <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[3]}"</p>
                   </div>
                 </div>
@@ -690,7 +750,7 @@ export default function Home() {
                 <div className="flex items-start mb-2 sm:mb-4">
                   <Search className="text-red-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">חיפוש מוצרים</h4>
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.productSearch}</h4>
                     <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[4]}"</p>
                   </div>
                 </div>
@@ -702,7 +762,7 @@ export default function Home() {
                 <div className="flex items-start mb-2 sm:mb-4">
                   <Scale className="text-indigo-600 text-lg sm:text-xl ml-2 sm:ml-3 mt-1 flex-shrink-0" />
                   <div className="min-w-0">
-                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">השוואות</h4>
+                    <h4 className="font-semibold text-neutral-800 mb-1 sm:mb-2 text-sm sm:text-base">{currentContent.questionTitles.comparisons}</h4>
                     <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">"{currentContent.examples.cards[5]}"</p>
                   </div>
                 </div>
@@ -748,16 +808,16 @@ export default function Home() {
           
           <div className="mt-8 sm:mt-10 md:mt-12 flex flex-col sm:flex-row sm:flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-8 text-blue-100">
             <div className="flex items-center text-sm sm:text-base">
-              <CheckCircle className="ml-2 w-5 h-5 sm:w-6 sm:h-6" />
-              <span>בחינם לחלוטין</span>
+              <CheckCircle className={`w-5 h-5 sm:w-6 sm:h-6 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+              <span>{currentContent.ctaFeatures.free}</span>
             </div>
             <div className="flex items-center text-sm sm:text-base">
-              <Shield className="ml-2 w-5 h-5 sm:w-6 sm:h-6" />
-              <span>מאובטח ופרטי</span>
+              <Shield className={`w-5 h-5 sm:w-6 sm:h-6 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+              <span>{currentContent.ctaFeatures.secure}</span>
             </div>
             <div className="flex items-center text-sm sm:text-base">
-              <MessageCircle className="ml-2 w-5 h-5 sm:w-6 sm:h-6" />
-              <span>תמיכה מלאה בעברית</span>
+              <MessageCircle className={`w-5 h-5 sm:w-6 sm:h-6 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+              <span>{currentContent.ctaFeatures.hebrew}</span>
             </div>
           </div>
         </div>
@@ -780,7 +840,7 @@ export default function Home() {
               {currentContent.contact.title}
             </h2>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
-              Contact us if you have questions or want to support the project
+              {currentContent.contact.description}
             </p>
           </div>
           
@@ -789,7 +849,7 @@ export default function Home() {
             <div className="order-2 lg:order-1">
               <Card className="shadow-lg">
                 <CardContent className="p-4 sm:p-6 md:p-8">
-                  <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">Send us a message</h3>
+                  <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">{currentContent.contact.formTitle}</h3>
                   <form className="space-y-3 sm:space-y-4">
                     <div>
                       <Label className="block text-sm font-medium text-neutral-700 mb-2">{currentContent.contact.name}</Label>
@@ -813,7 +873,7 @@ export default function Home() {
                     <div className="flex items-center">
                       <Mail className="text-secondary text-xl sm:text-2xl ml-2 sm:ml-3 flex-shrink-0" />
                       <div className="min-w-0">
-                        <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">אימייל ישיר</h4>
+                        <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">{currentContent.contact.directEmail}</h4>
                         <p className="text-neutral-600 text-xs sm:text-sm break-all">support@receiptscan.bot</p>
                       </div>
                     </div>
@@ -825,9 +885,9 @@ export default function Home() {
             {/* Donate Section - Left (appears second on mobile) */}
             <div id="donate" className="order-1 lg:order-2">
               <div className="mb-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-800 mb-2">תמיכה בפרויקט</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-neutral-800 mb-2">{currentContent.contact.donateTitle}</h3>
                 <p className="text-neutral-600">
-                  עזור לנו להמשיך לפתח ולשפר את הבוט עבורך
+                  {currentContent.contact.donateDescription}
                 </p>
               </div>
               <DonateButton />
@@ -852,9 +912,9 @@ export default function Home() {
             </div>
             
             <div>
-              <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">משפטי</h4>
+              <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">{currentContent.footer.legal}</h4>
               <ul className="space-y-1 sm:space-y-2 text-neutral-300 text-sm sm:text-base">
-                <li><a href="#" className="hover:text-white transition-colors">תנאי שימוש</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">{currentContent.footer.terms}</a></li>
               </ul>
             </div>
           </div>
