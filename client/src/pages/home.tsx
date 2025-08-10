@@ -54,7 +54,6 @@ export default function Home() {
               <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">תכונות</button>
               <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">איך זה עובד</button>
               <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">דוגמאות</button>
-              <button onClick={() => scrollToSection('donate')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">תמיכה</button>
               <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base xl:text-lg text-neutral-600 hover:text-primary transition-colors px-3 lg:px-4 xl:px-5 py-2 rounded-md hover:bg-neutral-50 whitespace-nowrap">צור קשר</button>
             </div>
             
@@ -75,7 +74,6 @@ export default function Home() {
                 <button onClick={() => scrollToSection('features')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">תכונות</button>
                 <button onClick={() => scrollToSection('how-it-works')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">איך זה עובד</button>
                 <button onClick={() => scrollToSection('examples')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">דוגמאות</button>
-                <button onClick={() => scrollToSection('donate')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">תמיכה</button>
                 <button onClick={() => scrollToSection('contact')} className="text-right text-sm sm:text-base text-neutral-600 hover:text-primary transition-colors py-2 sm:py-3 px-3 sm:px-4 rounded-md hover:bg-neutral-50">צור קשר</button>
               </div>
             </div>
