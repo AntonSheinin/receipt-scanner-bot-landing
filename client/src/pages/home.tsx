@@ -108,7 +108,6 @@ export default function Home() {
                 
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start max-w-lg mx-auto lg:mx-0">
                   <Button size="lg" className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105 flex-1 sm:w-48">
-                    <Smartphone className="ml-2 w-5 h-5 sm:w-6 sm:h-6" />
                     התחל עכשיו בטלגרם
                   </Button>
                   <Button 
