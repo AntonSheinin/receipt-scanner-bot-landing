@@ -438,32 +438,35 @@ export default function Home() {
           {/* Mobile/Tablet Menu */}
           {mobileMenuOpen && (
             <div className="lg:hidden py-3 sm:py-4 border-t border-neutral-400 bg-gray-300">
-              <div className="flex flex-col space-y-2">
-                <button onClick={() => scrollToSection('features')} className={`text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.features}</button>
-                <button onClick={() => scrollToSection('how-it-works')} className={`text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.howItWorks}</button>
-                <button onClick={() => scrollToSection('examples')} className={`text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.examples}</button>
-                <button onClick={() => scrollToSection('contact')} className={`text-sm sm:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 sm:py-3 px-3 sm:px-4 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.contact}</button>
+              <div className="space-y-3">
+                {/* Navigation buttons in a compact grid */}
+                <div className="grid grid-cols-2 gap-2">
+                  <button onClick={() => scrollToSection('features')} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.features}</button>
+                  <button onClick={() => scrollToSection('how-it-works')} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.howItWorks}</button>
+                  <button onClick={() => scrollToSection('examples')} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.examples}</button>
+                  <button onClick={() => scrollToSection('contact')} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.contact}</button>
+                </div>
                 
-                {/* Mobile Language Selector */}
-                <div className="pt-2 border-t border-neutral-300">
-                  <div className="flex items-center justify-center bg-white rounded-lg border border-neutral-300 overflow-hidden">
+                {/* Mobile Language Selector - more compact */}
+                <div className="flex justify-center">
+                  <div className="flex items-center bg-white rounded-lg border border-neutral-300 overflow-hidden w-fit">
                     <button 
                       onClick={() => setCurrentLanguage("עב")} 
-                      className={`flex-1 px-3 py-2 text-sm font-medium transition-colors ${currentLanguage === "עב" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                      className={`px-3 py-1.5 text-xs font-medium transition-colors ${currentLanguage === "עב" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
                     >
                       עב
                     </button>
-                    <div className="w-px h-6 bg-neutral-300"></div>
+                    <div className="w-px h-4 bg-neutral-300"></div>
                     <button 
                       onClick={() => setCurrentLanguage("РУ")} 
-                      className={`flex-1 px-3 py-2 text-sm font-medium transition-colors ${currentLanguage === "РУ" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                      className={`px-3 py-1.5 text-xs font-medium transition-colors ${currentLanguage === "РУ" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
                     >
                       РУ
                     </button>
-                    <div className="w-px h-6 bg-neutral-300"></div>
+                    <div className="w-px h-4 bg-neutral-300"></div>
                     <button 
                       onClick={() => setCurrentLanguage("EN")} 
-                      className={`flex-1 px-3 py-2 text-sm font-medium transition-colors ${currentLanguage === "EN" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                      className={`px-3 py-1.5 text-xs font-medium transition-colors ${currentLanguage === "EN" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
                     >
                       EN
                     </button>
