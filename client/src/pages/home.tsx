@@ -140,7 +140,15 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
+      <section id="features" className="relative py-12 sm:py-16 md:py-20 lg:py-24 bg-white overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <img 
+            src="/images/Phone_scanning_Hebrew_receipt_779bfca8.png"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div className="relative z-10">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-12 md:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
@@ -213,10 +221,19 @@ export default function Home() {
             </Card>
           </div>
         </div>
+        </div>
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-neutral-100">
+      <section id="how-it-works" className="relative py-12 sm:py-16 md:py-20 lg:py-24 bg-neutral-100 overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <img 
+            src="/images/Hebrew_text_recognition_processing_55f28445.png"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div className="relative z-10">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-12 md:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
@@ -286,10 +303,19 @@ export default function Home() {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Examples Section */}
-      <section id="examples" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
+      <section id="examples" className="relative py-12 sm:py-16 md:py-20 lg:py-24 bg-white overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <img 
+            src="/images/Hebrew_Telegram_chat_interface_4f170f70.png"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div className="relative z-10">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-12 md:mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
@@ -374,6 +400,7 @@ export default function Home() {
             </Card>
           </div>
         </div>
+        </div>
       </section>
 
       {/* CTA Section */}
@@ -419,7 +446,15 @@ export default function Home() {
       </section>
 
       {/* Contact & Donate Section */}
-      <section id="contact" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-neutral-100">
+      <section id="contact" className="relative py-12 sm:py-16 md:py-20 lg:py-24 bg-neutral-100 overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <img 
+            src="/images/tech_background.png"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div className="relative z-10">
         <div className="max-w-6xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-10 md:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
@@ -479,6 +514,7 @@ export default function Home() {
               <DonateButton />
             </div>
           </div>
+        </div>
         </div>
       </section>
 
