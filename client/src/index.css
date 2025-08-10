@@ -74,6 +74,12 @@
   transform: scaleX(-1);
 }
 
+/* Russian text utilities */
+.break-keep {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
 /* Custom neutral colors */
 .bg-neutral-50 {
   background-color: hsl(var(--neutral-50));
