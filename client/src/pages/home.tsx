@@ -851,7 +851,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact & Donate Section */}
+      {/* Contact Section */}
       <section id="contact" className="relative py-12 sm:py-16 md:py-20 lg:py-24 bg-neutral-100 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <img 
@@ -861,7 +861,7 @@ export default function Home() {
           />
         </div>
         <div className="relative z-10">
-        <div className="max-w-6xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-10 md:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
               {currentContent.contact.title}
@@ -871,54 +871,69 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            {/* Contact Section - Right (appears first on mobile) */}
-            <div className="order-2 lg:order-1">
-              <Card className="shadow-lg">
-                <CardContent className="p-4 sm:p-6 md:p-8">
-                  <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">{currentContent.contact.formTitle}</h3>
-                  <form className="space-y-3 sm:space-y-4">
-                    <div>
-                      <Label className="block text-sm font-medium text-neutral-700 mb-2">{currentContent.contact.name}</Label>
-                      <Input placeholder={currentContent.contact.name} className="text-sm sm:text-base" />
-                    </div>
-                    <div>
-                      <Label className="block text-sm font-medium text-neutral-700 mb-2">{currentContent.contact.email}</Label>
-                      <Input type="email" placeholder="your@email.com" className="text-sm sm:text-base" />
-                    </div>
-                    <div>
-                      <Label className="block text-sm font-medium text-neutral-700 mb-2">{currentContent.contact.message}</Label>
-                      <Textarea rows={4} placeholder={currentContent.contact.message} className="text-sm sm:text-base resize-none" />
-                    </div>
-                    <Button type="submit" className="w-full text-sm sm:text-base py-2 sm:py-3">
-                      {currentContent.contact.submit}
-                    </Button>
-                  </form>
-                  
-                  {/* Email contact below the form */}
-                  <div className="mt-6 pt-6 border-t border-neutral-200">
-                    <div className="flex items-center">
-                      <Mail className="text-secondary text-xl sm:text-2xl ml-2 sm:ml-3 flex-shrink-0" />
-                      <div className="min-w-0">
-                        <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">{currentContent.contact.directEmail}</h4>
-                        <p className="text-neutral-600 text-xs sm:text-sm break-all">support@receiptscan.bot</p>
-                      </div>
+          {/* Contact Form */}
+          <div className="max-w-2xl mx-auto">
+            <Card className="shadow-lg">
+              <CardContent className="p-4 sm:p-6 md:p-8">
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6 text-center">{currentContent.contact.formTitle}</h3>
+                <form className="space-y-3 sm:space-y-4">
+                  <div>
+                    <Label className={`block text-sm font-medium text-neutral-700 mb-2 ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.contact.name}</Label>
+                    <Input placeholder={currentContent.contact.name} className={`text-sm sm:text-base ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} />
+                  </div>
+                  <div>
+                    <Label className={`block text-sm font-medium text-neutral-700 mb-2 ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.contact.email}</Label>
+                    <Input type="email" placeholder="your@email.com" className={`text-sm sm:text-base ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} />
+                  </div>
+                  <div>
+                    <Label className={`block text-sm font-medium text-neutral-700 mb-2 ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.contact.message}</Label>
+                    <Textarea rows={4} placeholder={currentContent.contact.message} className={`text-sm sm:text-base resize-none ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} />
+                  </div>
+                  <Button type="submit" className="w-full text-sm sm:text-base py-2 sm:py-3">
+                    {currentContent.contact.submit}
+                  </Button>
+                </form>
+                
+                {/* Email contact below the form */}
+                <div className="mt-6 pt-6 border-t border-neutral-200">
+                  <div className="flex items-center justify-center">
+                    <Mail className={`text-secondary text-xl sm:text-2xl flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2 sm:ml-3' : 'mr-2 sm:mr-3'}`} />
+                    <div className="min-w-0 text-center">
+                      <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">{currentContent.contact.directEmail}</h4>
+                      <p className="text-neutral-600 text-xs sm:text-sm">support@receiptscan.bot</p>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
-            
-            {/* Donate Section - Left (appears second on mobile) */}
-            <div id="donate" className="order-1 lg:order-2">
-              <div className="mb-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-800 mb-2">{currentContent.contact.donateTitle}</h3>
-                <p className="text-neutral-600">
-                  {currentContent.contact.donateDescription}
-                </p>
-              </div>
-              <DonateButton language={currentLanguage} />
-            </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      {/* Donate Section */}
+      <section id="donate" className="relative py-12 sm:py-16 md:py-20 lg:py-24 bg-white overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <img 
+            src="/images/tech_background.png"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div className="relative z-10">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+          <div className="text-center mb-8 sm:mb-10 md:mb-12">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
+              {currentContent.contact.donateTitle}
+            </h2>
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
+              {currentContent.contact.donateDescription}
+            </p>
+          </div>
+          
+          {/* Donate Form */}
+          <div className="max-w-lg mx-auto">
+            <DonateButton language={currentLanguage} />
           </div>
         </div>
         </div>
