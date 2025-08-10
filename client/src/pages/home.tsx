@@ -454,7 +454,7 @@ export default function Home() {
                     <Smartphone className="text-primary text-xl sm:text-2xl ml-2 sm:ml-3 flex-shrink-0" />
                     <div className="min-w-0">
                       <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">טלגרם</h4>
-                      <p className="text-neutral-600 text-xs sm:text-sm">@ReceiptScanBot</p>
+                      <p className="text-neutral-600 text-xs sm:text-sm" dir="ltr">@ReceiptScanBot</p>
                     </div>
                   </div>
                 </CardContent>
@@ -472,17 +472,7 @@ export default function Home() {
                 </CardContent>
               </Card>
               
-              <Card className="hover:shadow-md transition-shadow">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center">
-                    <Clock className="text-accent text-xl sm:text-2xl ml-2 sm:ml-3 flex-shrink-0" />
-                    <div className="min-w-0">
-                      <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">זמני תמיכה</h4>
-                      <p className="text-neutral-600 text-xs sm:text-sm">ראשון-חמישי 9:00-18:00</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+
             </div>
           </div>
         </div>
