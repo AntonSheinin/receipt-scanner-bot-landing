@@ -411,86 +411,67 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Contact Section */}
+      {/* Contact & Donate Section */}
       <section id="contact" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-neutral-100">
-        <div className="max-w-4xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-10 md:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
-              צור קשר
+              צור קשר ותמיכה
             </h2>
             <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
-              יש לך שאלות או זקוק לעזרה? אנחנו כאן בשבילך
+              יש לך שאלות או רוצה לתמוך בפרויקט? אנחנו כאן בשבילך
             </p>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-            <Card className="shadow-lg">
-              <CardContent className="p-4 sm:p-6 md:p-8">
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">שלח לנו הודעה</h3>
-                <form className="space-y-3 sm:space-y-4">
-                  <div>
-                    <Label className="block text-sm font-medium text-neutral-700 mb-2">שם מלא</Label>
-                    <Input placeholder="השם שלך" className="text-sm sm:text-base" />
-                  </div>
-                  <div>
-                    <Label className="block text-sm font-medium text-neutral-700 mb-2">אימייל</Label>
-                    <Input type="email" placeholder="your@email.com" className="text-sm sm:text-base" />
-                  </div>
-                  <div>
-                    <Label className="block text-sm font-medium text-neutral-700 mb-2">הודעה</Label>
-                    <Textarea rows={4} placeholder="איך נוכל לעזור לך?" className="text-sm sm:text-base resize-none" />
-                  </div>
-                  <Button type="submit" className="w-full text-sm sm:text-base py-2 sm:py-3">
-                    שלח הודעה
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            {/* Donate Section - Left */}
+            <div id="donate">
+              <div className="mb-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-neutral-800 mb-2">תמיכה בפרויקט</h3>
+                <p className="text-neutral-600">
+                  עזור לנו להמשיך לפתח ולשפר את הבוט עבורך
+                </p>
+              </div>
+              <DonateButton />
+            </div>
             
-            <div className="space-y-4 sm:space-y-6 lg:space-y-8">
-              <Card className="hover:shadow-md transition-shadow">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center">
-                    <Smartphone className="text-primary text-xl sm:text-2xl ml-2 sm:ml-3 flex-shrink-0" />
-                    <div className="min-w-0">
-                      <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">טלגרם</h4>
-                      <p className="text-neutral-600 text-xs sm:text-sm" dir="ltr">@ReceiptScanBot</p>
+            {/* Contact Section - Right */}
+            <div>
+              <Card className="shadow-lg">
+                <CardContent className="p-4 sm:p-6 md:p-8">
+                  <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">שלח לנו הודעה</h3>
+                  <form className="space-y-3 sm:space-y-4">
+                    <div>
+                      <Label className="block text-sm font-medium text-neutral-700 mb-2">שם מלא</Label>
+                      <Input placeholder="השם שלך" className="text-sm sm:text-base" />
+                    </div>
+                    <div>
+                      <Label className="block text-sm font-medium text-neutral-700 mb-2">אימייל</Label>
+                      <Input type="email" placeholder="your@email.com" className="text-sm sm:text-base" />
+                    </div>
+                    <div>
+                      <Label className="block text-sm font-medium text-neutral-700 mb-2">הודעה</Label>
+                      <Textarea rows={4} placeholder="איך נוכל לעזור לך?" className="text-sm sm:text-base resize-none" />
+                    </div>
+                    <Button type="submit" className="w-full text-sm sm:text-base py-2 sm:py-3">
+                      שלח הודעה
+                    </Button>
+                  </form>
+                  
+                  {/* Email contact below the form */}
+                  <div className="mt-6 pt-6 border-t border-neutral-200">
+                    <div className="flex items-center">
+                      <Mail className="text-secondary text-xl sm:text-2xl ml-2 sm:ml-3 flex-shrink-0" />
+                      <div className="min-w-0">
+                        <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">אימייל ישיר</h4>
+                        <p className="text-neutral-600 text-xs sm:text-sm break-all">support@receiptscan.bot</p>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
-              
-              <Card className="hover:shadow-md transition-shadow">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center">
-                    <Mail className="text-secondary text-xl sm:text-2xl ml-2 sm:ml-3 flex-shrink-0" />
-                    <div className="min-w-0">
-                      <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">אימייל</h4>
-                      <p className="text-neutral-600 text-xs sm:text-sm break-all">support@receiptscan.bot</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-              
-
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Donate Section */}
-      <section id="donate" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
-        <div className="max-w-2xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
-          <div className="text-center mb-8 sm:mb-10 md:mb-12">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-neutral-800 mb-3 sm:mb-4">
-              תמיכה בפרויקט
-            </h2>
-            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-neutral-600">
-              עזור לנו להמשיך לפתח ולשפר את הבוט עבורך
-            </p>
-          </div>
-          
-          <DonateButton />
         </div>
       </section>
 

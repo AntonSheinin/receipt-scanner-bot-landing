@@ -31,15 +31,15 @@ export default function DonateButton() {
   const currentAmount = customAmount || selectedAmount;
 
   return (
-    <Card className="bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-200 shadow-lg">
+    <Card className="bg-neutral-50 border border-neutral-200 shadow-sm">
       <CardContent className="p-6 sm:p-8">
         <div className="text-center mb-6">
           <div className="flex items-center justify-center mb-3">
-            <Heart className="text-red-500 text-2xl ml-2" />
-            <h3 className="text-xl sm:text-2xl font-bold text-neutral-800">תמיכה בפרויקט</h3>
+            <Heart className="text-neutral-500 text-lg ml-2" />
+            <h4 className="text-lg font-medium text-neutral-700">תמיכה בפרויקט</h4>
           </div>
-          <p className="text-neutral-600 text-sm sm:text-base">
-            אם הבוט עוזר לך, נשמח לתמיכה שלך לפיתוח נוסף
+          <p className="text-neutral-600 text-sm">
+            אם הבוט עוזר לך, נשמח לתמיכה שלך
           </p>
         </div>
 
@@ -80,9 +80,9 @@ export default function DonateButton() {
             <Button
               onClick={handleDonateClick}
               disabled={!currentAmount || parseFloat(currentAmount) <= 0}
-              className="w-full bg-primary hover:bg-blue-700 text-white py-3 text-base font-medium"
+              className="w-full bg-neutral-600 hover:bg-neutral-700 text-white py-2 text-sm font-normal"
             >
-              <Gift className="ml-2 w-5 h-5" />
+              <Gift className="ml-2 w-4 h-4" />
               תרום ${currentAmount || "0.00"}
             </Button>
           </div>
