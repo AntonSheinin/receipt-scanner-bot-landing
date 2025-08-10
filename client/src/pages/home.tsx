@@ -548,8 +548,6 @@ export default function Home() {
               <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">משפטי</h4>
               <ul className="space-y-1 sm:space-y-2 text-neutral-300 text-sm sm:text-base">
                 <li><a href="#" className="hover:text-white transition-colors">תנאי שימוש</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">מדיניות פרטיות</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">אבטחת מידע</a></li>
               </ul>
             </div>
           </div>
