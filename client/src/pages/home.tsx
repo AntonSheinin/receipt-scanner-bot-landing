@@ -562,8 +562,8 @@ export default function Home() {
                 <div className="bg-primary p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <Camera className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.ocr.title}</h3>
-                <p className="text-sm sm:text-base text-neutral-600 flex-grow">
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4 break-words hyphens-auto">{currentContent.features.ocr.title}</h3>
+                <p className="text-sm sm:text-base text-neutral-600 flex-grow break-words">
                   {currentContent.features.ocr.description}
                 </p>
               </CardContent>
@@ -574,8 +574,8 @@ export default function Home() {
                 <div className="bg-secondary p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <Database className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.insights.title}</h3>
-                <p className="text-sm sm:text-base text-neutral-600 flex-grow">
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4 break-words hyphens-auto">{currentContent.features.insights.title}</h3>
+                <p className="text-sm sm:text-base text-neutral-600 flex-grow break-words">
                   {currentContent.features.insights.description}
                 </p>
               </CardContent>
@@ -586,8 +586,8 @@ export default function Home() {
                 <div className="bg-accent p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <MessageCircle className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.questions.title}</h3>
-                <p className="text-sm sm:text-base text-neutral-600 flex-grow">
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4 break-words hyphens-auto">{currentContent.features.questions.title}</h3>
+                <p className="text-sm sm:text-base text-neutral-600 flex-grow break-words">
                   {currentContent.features.questions.description}
                 </p>
               </CardContent>
@@ -598,20 +598,20 @@ export default function Home() {
                 <div className="bg-red-600 p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <Shield className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.privacy.title}</h3>
-                <p className="text-sm sm:text-base text-neutral-600 flex-grow">
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4 break-words hyphens-auto">{currentContent.features.privacy.title}</h3>
+                <p className="text-sm sm:text-base text-neutral-600 flex-grow break-words">
                   {currentContent.features.privacy.description}
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="bg-neutral-50 hover:shadow-lg transition-all duration-300 hover:scale-105 xl:col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-1">
+            <Card className="bg-neutral-50 hover:shadow-lg transition-all duration-300 hover:scale-105 xl:col-span-1">
               <CardContent className="p-4 sm:p-6 md:p-8 text-center h-full flex flex-col">
                 <div className="bg-indigo-600 p-3 sm:p-4 rounded-full w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 flex items-center justify-center">
                   <Smartphone className="text-white text-lg sm:text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4">{currentContent.features.accessibility.title}</h3>
-                <p className="text-sm sm:text-base text-neutral-600 flex-grow">
+                <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-3 sm:mb-4 break-words hyphens-auto">{currentContent.features.accessibility.title}</h3>
+                <p className="text-sm sm:text-base text-neutral-600 flex-grow break-words">
                   {currentContent.features.accessibility.description}
                 </p>
               </CardContent>
