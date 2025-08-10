@@ -82,48 +82,57 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-blue-700 text-white py-12 sm:py-16 md:py-20 lg:py-24 xl:py-32">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center">
-            <div className="text-center lg:text-right order-2 lg:order-1">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-4 sm:mb-6">
-                תובנות חכמות על
-                <span className="text-blue-200 block">ההוצאות שלך</span>
-              </h1>
-              <p className="text-lg sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl text-blue-100 mb-6 sm:mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                סרוק קבלות עם המצלמה, קבל ניתוח מפורט ושאל שאלות חכמות על ההוצאות שלך
-              </p>
+      <section className="relative bg-gradient-to-br from-primary to-blue-700 text-white py-12 sm:py-16 md:py-20 lg:py-24 xl:py-32 overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <img 
+            src="/images/tech_background.png"
+            alt=""
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="relative z-10">
+          <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center">
+              <div className="text-center lg:text-right order-2 lg:order-1">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-4 sm:mb-6">
+                  תובנות חכמות על
+                  <span className="text-blue-200 block">ההוצאות שלך</span>
+                </h1>
+                <p className="text-lg sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl text-blue-100 mb-6 sm:mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                  סרוק קבלות עם המצלמה, קבל ניתוח מפורט ושאל שאלות חכמות על ההוצאות שלך
+                </p>
+                
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start max-w-md mx-auto lg:mx-0">
+                  <Button size="lg" className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105">
+                    <Smartphone className="ml-2 w-5 h-5 sm:w-6 sm:h-6" />
+                    התחל עכשיו בטלגרם
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="lg" 
+                    className="bg-white/10 hover:bg-white/20 text-white border-white/20 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200"
+                    onClick={() => scrollToSection('how-it-works')}
+                  >
+                    איך זה עובד?
+                  </Button>
+                </div>
+              </div>
               
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start max-w-md mx-auto lg:mx-0">
-                <Button size="lg" className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105">
-                  <Smartphone className="ml-2 w-5 h-5 sm:w-6 sm:h-6" />
-                  התחל עכשיו בטלגרם
-                </Button>
-                <Button 
-                  variant="outline" 
-                  size="lg" 
-                  className="bg-white/10 hover:bg-white/20 text-white border-white/20 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200"
-                  onClick={() => scrollToSection('how-it-works')}
-                >
-                  איך זה עובד?
-                </Button>
-              </div>
-            </div>
-            
-            <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="rounded-2xl sm:rounded-3xl shadow-2xl mx-auto w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-sm xl:max-w-md bg-white p-4 sm:p-6">
-                <img 
-                  src="/images/Hebrew_grocery_store_receipt_03c81802.png"
-                  alt="קבלה עברית אמיתית מסופרמרקט"
-                  className="w-full h-auto rounded-lg shadow-md"
-                />
-              </div>
-              
-              <div className="absolute -top-4 sm:-top-6 -right-4 sm:-right-6 bg-secondary p-3 sm:p-4 rounded-full shadow-lg">
-                <Camera className="text-white text-xl sm:text-2xl" />
-              </div>
-              <div className="absolute -bottom-4 sm:-bottom-6 -left-4 sm:-left-6 bg-accent p-3 sm:p-4 rounded-full shadow-lg">
-                <TrendingUp className="text-white text-xl sm:text-2xl" />
+              <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
+                <div className="rounded-2xl sm:rounded-3xl shadow-2xl mx-auto w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-sm xl:max-w-md bg-white p-4 sm:p-6">
+                  <img 
+                    src="/images/israeli_receipt.png"
+                    alt="קבלה ישראלית אמיתית מסופרמרקט שופרסל"
+                    className="w-full h-auto rounded-lg shadow-md"
+                  />
+                </div>
+                
+                <div className="absolute -top-4 sm:-top-6 -right-4 sm:-right-6 bg-secondary p-3 sm:p-4 rounded-full shadow-lg">
+                  <Camera className="text-white text-xl sm:text-2xl" />
+                </div>
+                <div className="absolute -bottom-4 sm:-bottom-6 -left-4 sm:-left-6 bg-accent p-3 sm:p-4 rounded-full shadow-lg">
+                  <TrendingUp className="text-white text-xl sm:text-2xl" />
+                </div>
               </div>
             </div>
           </div>
