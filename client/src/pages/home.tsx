@@ -98,11 +98,11 @@ export default function Home() {
 
             <div className="grid lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center">
               <div className="text-center lg:text-right order-2 lg:order-1">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-4 sm:mb-6">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight mb-4 sm:mb-6 text-white drop-shadow-lg">
                   תובנות חכמות על
-                  <span className="text-blue-200 block">ההוצאות שלך</span>
+                  <span className="text-orange-300 block font-black">ההוצאות שלך</span>
                 </h1>
-                <p className="text-lg sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl text-blue-100 mb-6 sm:mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                <p className="text-lg sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl text-white mb-6 sm:mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-bold drop-shadow-md">
                   סרוק קבלות עם המצלמה, קבל ניתוח מפורט ושאל שאלות חכמות על ההוצאות שלך
                 </p>
                 
