@@ -68,25 +68,28 @@ export default function Home() {
               <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">צור קשר</button>
               
               {/* Language Selector */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm" className="border-neutral-400 hover:bg-neutral-100 px-3 py-2 text-sm font-medium">
-                    <Languages className="w-4 h-4 ml-2" />
-                    {currentLanguage}
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-32">
-                  <DropdownMenuItem onClick={() => setCurrentLanguage("עב")} className="cursor-pointer">
-                    עב Hebrew
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setCurrentLanguage("РУ")} className="cursor-pointer">
-                    РУ Russian
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setCurrentLanguage("EN")} className="cursor-pointer">
-                    EN English
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <div className="flex items-center bg-white rounded-lg border border-neutral-300 overflow-hidden">
+                <button 
+                  onClick={() => setCurrentLanguage("עב")} 
+                  className={`px-2 py-1 text-xs font-medium transition-colors ${currentLanguage === "עב" ? "bg-blue-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                >
+                  עב
+                </button>
+                <div className="w-px h-4 bg-neutral-300"></div>
+                <button 
+                  onClick={() => setCurrentLanguage("РУ")} 
+                  className={`px-2 py-1 text-xs font-medium transition-colors ${currentLanguage === "РУ" ? "bg-blue-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                >
+                  РУ
+                </button>
+                <div className="w-px h-4 bg-neutral-300"></div>
+                <button 
+                  onClick={() => setCurrentLanguage("EN")} 
+                  className={`px-2 py-1 text-xs font-medium transition-colors ${currentLanguage === "EN" ? "bg-blue-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                >
+                  EN
+                </button>
+              </div>
             </div>
             
             <Button
@@ -110,25 +113,28 @@ export default function Home() {
                 
                 {/* Mobile Language Selector */}
                 <div className="pt-2 border-t border-neutral-300">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="outline" size="sm" className="w-full border-neutral-400 hover:bg-neutral-100 px-3 py-2 text-sm font-medium">
-                        <Languages className="w-4 h-4 ml-2" />
-                        Language: {currentLanguage}
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-32">
-                      <DropdownMenuItem onClick={() => setCurrentLanguage("עב")} className="cursor-pointer">
-                        עב Hebrew
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setCurrentLanguage("РУ")} className="cursor-pointer">
-                        РУ Russian
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => setCurrentLanguage("EN")} className="cursor-pointer">
-                        EN English
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <div className="flex items-center justify-center bg-white rounded-lg border border-neutral-300 overflow-hidden">
+                    <button 
+                      onClick={() => setCurrentLanguage("עב")} 
+                      className={`flex-1 px-3 py-2 text-sm font-medium transition-colors ${currentLanguage === "עב" ? "bg-blue-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                    >
+                      עב
+                    </button>
+                    <div className="w-px h-6 bg-neutral-300"></div>
+                    <button 
+                      onClick={() => setCurrentLanguage("РУ")} 
+                      className={`flex-1 px-3 py-2 text-sm font-medium transition-colors ${currentLanguage === "РУ" ? "bg-blue-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                    >
+                      РУ
+                    </button>
+                    <div className="w-px h-6 bg-neutral-300"></div>
+                    <button 
+                      onClick={() => setCurrentLanguage("EN")} 
+                      className={`flex-1 px-3 py-2 text-sm font-medium transition-colors ${currentLanguage === "EN" ? "bg-blue-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                    >
+                      EN
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
