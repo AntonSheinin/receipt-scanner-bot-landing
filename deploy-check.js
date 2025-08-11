@@ -82,8 +82,16 @@ const buildArtifacts = [
     description: 'Server bundle'
   },
   {
-    path: 'dist/assets',
+    path: 'dist/public',
+    description: 'Frontend public directory'
+  },
+  {
+    path: 'dist/public/assets',
     description: 'Frontend assets directory'
+  },
+  {
+    path: 'dist/public/index.html',
+    description: 'Frontend HTML entry point'
   }
 ];
 
