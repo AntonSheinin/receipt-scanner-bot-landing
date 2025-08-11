@@ -835,8 +835,9 @@ export default function Home() {
               {currentContent.cta.button}
             </Button>
             <Button 
+              variant="outline" 
               size="lg" 
-              className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105 w-full sm:w-60"
+              className="bg-white/10 hover:bg-white/20 text-white border-white/20 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 w-full sm:w-60"
               onClick={() => scrollToSection('contact')}
             >
               {currentContent.nav.contact}
