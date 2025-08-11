@@ -19,43 +19,51 @@ import { Request, Response } from "express";
 
 const { PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
 
-if (!PAYPAL_CLIENT_ID) {
-  throw new Error("Missing PAYPAL_CLIENT_ID");
+// Graceful error handling for missing PayPal credentials
+function validatePayPalCredentials() {
+  if (!PAYPAL_CLIENT_ID || !PAYPAL_CLIENT_SECRET) {
+    const missing = [];
+    if (!PAYPAL_CLIENT_ID) missing.push("PAYPAL_CLIENT_ID");
+    if (!PAYPAL_CLIENT_SECRET) missing.push("PAYPAL_CLIENT_SECRET");
+    
+    throw new Error(`PayPal integration requires: ${missing.join(', ')}. Please configure these in your deployment settings.`);
+  }
 }
-if (!PAYPAL_CLIENT_SECRET) {
-  throw new Error("Missing PAYPAL_CLIENT_SECRET");
+function getPayPalClient() {
+  validatePayPalCredentials();
+  return new Client({
+    clientCredentialsAuthCredentials: {
+      oAuthClientId: PAYPAL_CLIENT_ID!,
+      oAuthClientSecret: PAYPAL_CLIENT_SECRET!,
+    },
+    timeout: 0,
+    environment:
+                  process.env.NODE_ENV === "production"
+                    ? Environment.Production
+                    : Environment.Sandbox,
+    logging: {
+      logLevel: LogLevel.Info,
+      logRequest: {
+        logBody: true,
+      },
+      logResponse: {
+        logHeaders: true,
+      },
+    },
+  });
 }
-const client = new Client({
-  clientCredentialsAuthCredentials: {
-    oAuthClientId: PAYPAL_CLIENT_ID,
-    oAuthClientSecret: PAYPAL_CLIENT_SECRET,
-  },
-  timeout: 0,
-  environment:
-                process.env.NODE_ENV === "production"
-                  ? Environment.Production
-                  : Environment.Sandbox,
-  logging: {
-    logLevel: LogLevel.Info,
-    logRequest: {
-      logBody: true,
-    },
-    logResponse: {
-      logHeaders: true,
-    },
-  },
-});
-const ordersController = new OrdersController(client);
-const oAuthAuthorizationController = new OAuthAuthorizationController(client);
 
 /* Token generation helpers */
 
 export async function getClientToken() {
+  const client = getPayPalClient();
+  const oAuthController = new OAuthAuthorizationController(client);
+  
   const auth = Buffer.from(
     `${PAYPAL_CLIENT_ID}:${PAYPAL_CLIENT_SECRET}`,
   ).toString("base64");
 
-  const { result } = await oAuthAuthorizationController.requestToken(
+  const { result } = await oAuthController.requestToken(
     {
       authorization: `Basic ${auth}`,
     },
@@ -69,6 +77,8 @@ export async function getClientToken() {
 
 export async function createPaypalOrder(req: Request, res: Response) {
   try {
+    const client = getPayPalClient();
+    const ordersController = new OrdersController(client);
     const { amount, currency, intent } = req.body;
 
     if (!amount || isNaN(parseFloat(amount)) || parseFloat(amount) <= 0) {
@@ -121,6 +131,8 @@ export async function createPaypalOrder(req: Request, res: Response) {
 
 export async function capturePaypalOrder(req: Request, res: Response) {
   try {
+    const client = getPayPalClient();
+    const ordersController = new OrdersController(client);
     const { orderID } = req.params;
     const collect = {
       id: orderID,
@@ -141,9 +153,20 @@ export async function capturePaypalOrder(req: Request, res: Response) {
 }
 
 export async function loadPaypalDefault(req: Request, res: Response) {
-  const clientToken = await getClientToken();
-  res.json({
-    clientToken,
-  });
+  try {
+    validatePayPalCredentials();
+    const clientToken = await getClientToken();
+    res.json({
+      clientToken,
+      client_id: PAYPAL_CLIENT_ID,
+      environment: PAYPAL_CLIENT_ID!.includes('sb') ? 'sandbox' : 'production',
+    });
+  } catch (error) {
+    console.error('PayPal setup error:', error);
+    res.status(500).json({ 
+      error: 'PayPal service unavailable', 
+      message: 'Please contact support if this persists.' 
+    });
+  }
 }
 // <END_EXACT_CODE>

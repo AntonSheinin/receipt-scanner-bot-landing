@@ -48,6 +48,38 @@ Preferred communication style: Simple, everyday language.
 - Noto Sans Hebrew font for proper Hebrew typography
 - Localized meta tags and content structure
 
+# Deployment Configuration
+
+## Production Environment Variables
+
+### Required Environment Variables
+- `DATABASE_URL` - PostgreSQL database connection string (provided by Neon)
+- `PORT` - Server port (automatically set by Replit deployment, defaults to 5000)
+- `NODE_ENV` - Should be set to "production" for deployment
+
+### Optional Environment Variables (for PayPal integration)
+- `PAYPAL_CLIENT_ID` - PayPal API client ID for payment processing
+- `PAYPAL_CLIENT_SECRET` - PayPal API client secret for payment processing
+
+Note: PayPal functionality will be gracefully disabled if credentials are not provided.
+
+## Build Process
+1. Frontend build: `vite build` - Compiles React app to `dist/` directory
+2. Backend build: `esbuild server/index.ts` - Bundles server to `dist/index.js`
+3. Production start: `node dist/index.js` with `NODE_ENV=production`
+
+## Deployment Verification
+- Run `node deploy-check.js` to verify deployment readiness
+- Checks for required environment variables and build artifacts
+- Validates runtime environment configuration
+
+## Recent Changes (August 11, 2025)
+- Added production environment variable validation
+- Implemented graceful error handling for missing PayPal credentials
+- Fixed PayPal client initialization to prevent module-level failures
+- Added deployment verification script
+- Improved error messages with actionable guidance for missing configurations
+
 # External Dependencies
 
 ## Database & ORM

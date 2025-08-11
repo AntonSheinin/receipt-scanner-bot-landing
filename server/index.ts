@@ -2,6 +2,32 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
+// Validate required environment variables for production
+function validateEnvironment() {
+  const required = ['DATABASE_URL'];
+  const missing = required.filter(env => !process.env[env]);
+  
+  if (missing.length > 0) {
+    console.error(`Missing required environment variables: ${missing.join(', ')}`);
+    console.error('Please configure these variables in your deployment settings.');
+    process.exit(1);
+  }
+
+  // Optional environment variables with warnings
+  const optional = ['PAYPAL_CLIENT_ID', 'PAYPAL_CLIENT_SECRET'];
+  const missingOptional = optional.filter(env => !process.env[env]);
+  
+  if (missingOptional.length > 0) {
+    console.warn(`Warning: Missing optional environment variables: ${missingOptional.join(', ')}`);
+    console.warn('PayPal functionality will be disabled without these credentials.');
+  }
+}
+
+// Only validate in production
+if (process.env.NODE_ENV === 'production') {
+  validateEnvironment();
+}
+
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
