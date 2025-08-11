@@ -265,6 +265,62 @@ export default function Privacy() {
                     אנו רשאים לעדכן את מדיניות הפרטיות בכל עת. המשך השימוש בבוט לאחר עדכונים מהווה את הסכמתך לתנאים החדשים.
                   </p>
                 </>
+              ) : currentLanguage === "РУ" ? (
+                <>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    Мы ценим вашу конфиденциальность. Данный документ объясняет, как мы обрабатываем ваши данные при использовании бота.
+                  </p>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    1. Данные, которые мы собираем
+                  </h2>
+                  <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
+                    <li>Изображения чеков, которые вы загружаете</li>
+                    <li>Извлечённый текст и структурированные данные из этих чеков</li>
+                    <li>Ваш Telegram User ID и сообщения, отправленные боту</li>
+                  </ul>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    2. Как мы используем данные
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-4">
+                    Мы используем ваши данные для:
+                  </p>
+                  <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
+                    <li>Предоставления функции сканирования чеков</li>
+                    <li>Повышения точности распознавания и качества сервиса</li>
+                    <li>Предотвращения злоупотреблений и обеспечения безопасности системы</li>
+                  </ul>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    3. Передача данных
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    Мы не продаём и не сдаём в аренду ваши персональные данные.
+                    Мы можем передавать данные только в случаях, предусмотренных законом, или для защиты наших законных прав.
+                  </p>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    4. Хранение данных
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    Данные могут храниться столько, сколько необходимо для работы сервиса и тестирования в период бета, после чего они могут быть удалены.
+                  </p>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    5. Безопасность
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    Мы принимаем разумные меры для защиты ваших данных, однако ни одна система не является полностью безопасной. Используйте сервис на свой страх и риск.
+                  </p>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    6. Изменения
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    Мы можем обновлять данную Политику конфиденциальности в любое время. Продолжение использования бота после изменений означает ваше согласие с новыми условиями.
+                  </p>
+                </>
               ) : (
                 <>
                   <p className="text-neutral-700 leading-relaxed mb-6">
