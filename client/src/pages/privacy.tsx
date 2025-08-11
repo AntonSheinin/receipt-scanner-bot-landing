@@ -208,9 +208,9 @@ export default function Privacy() {
                 1. Data We Collect
               </h2>
               <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
-                <li>• Receipt images you upload</li>
-                <li>• Extracted text and structured data from those receipts</li>
-                <li>• Your Telegram user ID and messages sent to the bot</li>
+                <li>Receipt images you upload</li>
+                <li>Extracted text and structured data from those receipts</li>
+                <li>Your Telegram user ID and messages sent to the bot</li>
               </ul>
 
               <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
@@ -220,9 +220,9 @@ export default function Privacy() {
                 We use your data to:
               </p>
               <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
-                <li>• Provide the receipt scanning functionality</li>
-                <li>• Improve recognition accuracy and service quality</li>
-                <li>• Prevent abuse and maintain system security</li>
+                <li>Provide the receipt scanning functionality</li>
+                <li>Improve recognition accuracy and service quality</li>
+                <li>Prevent abuse and maintain system security</li>
               </ul>
 
               <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
