@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -37,6 +37,15 @@ import {
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState("עב");
+
+  // Read language from URL parameters on component mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const langParam = urlParams.get('lang');
+    if (langParam && ['EN', 'РУ', 'עב'].includes(langParam)) {
+      setCurrentLanguage(langParam);
+    }
+  }, []);
 
   // Language content
   const content = {
@@ -954,7 +963,7 @@ export default function Home() {
               <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">{currentContent.footer.legal}</h4>
               <ul className="space-y-1 sm:space-y-2 text-neutral-300 text-sm sm:text-base">
                 <li><a href="#" className="hover:text-white transition-colors">{currentContent.footer.terms}</a></li>
-                <li><Link href="/privacy" className="hover:text-white transition-colors">{currentContent.footer.privacy}</Link></li>
+                <li><Link href={`/privacy${currentLanguage !== "עב" ? `?lang=${currentLanguage}` : ""}`} className="hover:text-white transition-colors">{currentContent.footer.privacy}</Link></li>
               </ul>
             </div>
           </div>
