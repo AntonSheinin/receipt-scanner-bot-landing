@@ -4,12 +4,14 @@ import { setupVite, serveStatic, log } from "./vite";
 
 // Validate required environment variables for production
 function validateEnvironment() {
-  const required = ['DATABASE_URL'];
+  const required = ['DATABASE_URL', 'SESSION_SECRET'];
   const missing = required.filter(env => !process.env[env]);
   
   if (missing.length > 0) {
     console.error(`Missing required environment variables: ${missing.join(', ')}`);
-    console.error('Please configure these variables in your deployment settings.');
+    console.error('Please configure these variables in your deployment settings:');
+    console.error('- DATABASE_URL: PostgreSQL database connection string');
+    console.error('- SESSION_SECRET: Secret key for session encryption (use a random 32+ character string)');
     process.exit(1);
   }
 
@@ -20,6 +22,11 @@ function validateEnvironment() {
   if (missingOptional.length > 0) {
     console.warn(`Warning: Missing optional environment variables: ${missingOptional.join(', ')}`);
     console.warn('PayPal functionality will be disabled without these credentials.');
+  }
+
+  // Validate NODE_ENV is set to production
+  if (process.env.NODE_ENV !== 'production') {
+    console.warn('Warning: NODE_ENV is not set to "production". This may cause development-only features to be enabled.');
   }
 }
 

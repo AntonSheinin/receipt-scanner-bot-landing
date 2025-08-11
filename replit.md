@@ -54,6 +54,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Required Environment Variables
 - `DATABASE_URL` - PostgreSQL database connection string (provided by Neon)
+- `SESSION_SECRET` - Secret key for session encryption (use a random 32+ character string)
 - `PORT` - Server port (automatically set by Replit deployment, defaults to 5000)
 - `NODE_ENV` - Should be set to "production" for deployment
 
@@ -79,6 +80,9 @@ Note: PayPal functionality will be gracefully disabled if credentials are not pr
 - Fixed PayPal client initialization to prevent module-level failures
 - Added deployment verification script
 - Improved error messages with actionable guidance for missing configurations
+- Added SESSION_SECRET as required environment variable for session management
+- Enhanced deployment error messages with specific configuration guidance
+- Updated environment validation to include NODE_ENV production mode warning
 
 # External Dependencies
 
