@@ -41,7 +41,7 @@ export default function Home() {
   const content = {
     "עב": {
       direction: "rtl",
-      title: "בוט סריקת קבלות",
+      title: "Receipt Scanner Bot",
       subtitle: "הפוך את מעקב ההוצאות שלך לחוויה פשוטה וחכמה",
       description: "סרוק קבלות בעברית בקלות, קבל תובנות על הוצאותיך, ושאל שאלות חכמות על הרגלי הקנייה שלך",
       nav: {
@@ -130,9 +130,10 @@ export default function Home() {
       },
       footer: {
         description: "בוט טלגרם מתקדם לסריקת קבלות וניתוח הוצאות",
-        copyright: "© 2025 בוט סריקת קבלות. כל הזכויות שמורות.",
+        copyright: "© 2025 Receipt Scanner Bot. כל הזכויות שמורות.",
         legal: "משפטי",
-        terms: "תנאי שימוש"
+        terms: "תנאי שימוש",
+        privacy: "מדיניות פרטיות"
       },
       questionTitles: {
         time: "שאלות על זמן",
@@ -150,7 +151,7 @@ export default function Home() {
     },
     "EN": {
       direction: "ltr",
-      title: "Receipt Scanning Bot",
+      title: "Receipt Scanner Bot",
       subtitle: "Transform your expense tracking into a simple and smart experience",
       description: "Easily scan Hebrew receipts, get insights about your expenses, and ask smart questions about your shopping habits",
       nav: {
@@ -239,9 +240,10 @@ export default function Home() {
       },
       footer: {
         description: "Advanced Telegram bot for receipt scanning and expense analysis",
-        copyright: "© 2025 Receipt Scanning Bot. All rights reserved.",
+        copyright: "© 2025 Receipt Scanner Bot. All rights reserved.",
         legal: "Legal",
-        terms: "Terms of Service"
+        terms: "Terms of Service",
+        privacy: "Privacy Policy"
       },
       questionTitles: {
         time: "Time Questions",
@@ -259,7 +261,7 @@ export default function Home() {
     },
     "РУ": {
       direction: "ltr",
-      title: "Бот Сканирования Чеков",
+      title: "Receipt Scanner Bot",
       subtitle: "Превратите отслеживание расходов в простой и умный опыт",
       description: "Легко сканируйте чеки на иврите, получайте информацию о ваших расходах и задавайте умные вопросы о ваших покупательских привычках",
       nav: {
@@ -348,9 +350,10 @@ export default function Home() {
       },
       footer: {
         description: "Продвинутый Telegram бот для сканирования чеков и анализа расходов",
-        copyright: "© 2025 Бот Сканирования Чеков. Все права защищены.",
+        copyright: "© 2025 Receipt Scanner Bot. Все права защищены.",
         legal: "Правовые Вопросы",
-        terms: "Условия Использования"
+        terms: "Условия Использования",
+        privacy: "Политика Конфиденциальности"
       },
       questionTitles: {
         time: "Вопросы о Времени",
@@ -950,6 +953,7 @@ export default function Home() {
               <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">{currentContent.footer.legal}</h4>
               <ul className="space-y-1 sm:space-y-2 text-neutral-300 text-sm sm:text-base">
                 <li><a href="#" className="hover:text-white transition-colors">{currentContent.footer.terms}</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">{currentContent.footer.privacy}</a></li>
               </ul>
             </div>
           </div>

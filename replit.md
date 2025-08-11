@@ -1,6 +1,6 @@
 # Overview
 
-This is a web application for a Hebrew Telegram bot that scans receipts and provides smart insights about expenses. The project uses a full-stack architecture with React frontend, Express.js backend, and PostgreSQL database with Drizzle ORM. The application is built with modern web technologies including TypeScript, Tailwind CSS, and shadcn/ui components.
+This is a web application for Receipt Scanner Bot - a Hebrew Telegram bot that scans receipts and provides smart insights about expenses. The project uses a full-stack architecture with React frontend, Express.js backend, and PostgreSQL database with Drizzle ORM. The application is built with modern web technologies including TypeScript, Tailwind CSS, and shadcn/ui components.
 
 # User Preferences
 
