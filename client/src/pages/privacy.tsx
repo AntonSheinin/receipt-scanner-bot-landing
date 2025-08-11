@@ -209,63 +209,123 @@ export default function Privacy() {
             </p>
 
             <div className="prose prose-neutral max-w-none">
-              <p className="text-neutral-700 leading-relaxed mb-6">
-                We value your privacy. This Privacy Policy explains how we handle your data
-                when you use the receipt scanning bot.
-              </p>
+              {currentLanguage === "עב" ? (
+                <>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    אנו מכבדים את פרטיותך. מסמך זה מסביר כיצד אנו מטפלים בנתונים שלך בעת השימוש בבוט.
+                  </p>
 
-              <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
-                1. Data We Collect
-              </h2>
-              <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
-                <li>Receipt images you upload</li>
-                <li>Extracted text and structured data from those receipts</li>
-                <li>Your Telegram user ID and messages sent to the bot</li>
-              </ul>
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    1. נתונים שאנו אוספים
+                  </h2>
+                  <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
+                    <li>תמונות קבלות שאתה מעלה</li>
+                    <li>טקסט ומידע מובנה המופק מהקבלות</li>
+                    <li>מזהה המשתמש שלך בטלגרם והודעות שנשלחו לבוט</li>
+                  </ul>
 
-              <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
-                2. How We Use the Data
-              </h2>
-              <p className="text-neutral-700 leading-relaxed mb-4">
-                We use your data to:
-              </p>
-              <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
-                <li>Provide the receipt scanning functionality</li>
-                <li>Improve recognition accuracy and service quality</li>
-                <li>Prevent abuse and maintain system security</li>
-              </ul>
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    2. כיצד אנו משתמשים בנתונים
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-4">
+                    אנו משתמשים בנתונים שלך לצורך:
+                  </p>
+                  <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
+                    <li>מתן שירות סריקת קבלות</li>
+                    <li>שיפור דיוק הזיהוי ואיכות השירות</li>
+                    <li>מניעת שימוש לרעה ושמירה על אבטחת המערכת</li>
+                  </ul>
 
-              <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
-                3. Data Sharing
-              </h2>
-              <p className="text-neutral-700 leading-relaxed mb-6">
-                We do not sell or rent your personal data.
-                We may share data only if required by law or to protect our legal rights.
-              </p>
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    3. שיתוף נתונים
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    איננו מוכרים או משכירים את הנתונים האישיים שלך.
+                    אנו עשויים לשתף נתונים רק אם הדבר נדרש על פי חוק או לצורך הגנה על זכויותינו המשפטיות.
+                  </p>
 
-              <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
-                4. Data Retention
-              </h2>
-              <p className="text-neutral-700 leading-relaxed mb-6">
-                Data may be stored for as long as necessary for service operation and
-                testing during the beta period, after which it may be deleted.
-              </p>
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    4. שמירת נתונים
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    הנתונים עשויים להישמר כל עוד יש צורך לצורך הפעלת השירות והבדיקות במהלך תקופת הבטא, ולאחר מכן עשויים להימחק.
+                  </p>
 
-              <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
-                5. Security
-              </h2>
-              <p className="text-neutral-700 leading-relaxed mb-6">
-                We take reasonable measures to protect your data, but no system is
-                completely secure. Use the service at your own risk.
-              </p>
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    5. אבטחה
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    אנו נוקטים באמצעים סבירים כדי להגן על הנתונים שלך, אך אף מערכת אינה בטוחה לחלוטין. השימוש בשירות הוא על אחריותך בלבד.
+                  </p>
 
-              <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
-                6. Changes
-              </h2>
-              <p className="text-neutral-700 leading-relaxed mb-6">
-                We may update this Privacy Policy at any time. Continued use of the bot
-                after changes means you accept the new terms.
-              </p>
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    6. שינויים
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    אנו רשאים לעדכן את מדיניות הפרטיות בכל עת. המשך השימוש בבוט לאחר עדכונים מהווה את הסכמתך לתנאים החדשים.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    We value your privacy. This Privacy Policy explains how we handle your data
+                    when you use the receipt scanning bot.
+                  </p>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    1. Data We Collect
+                  </h2>
+                  <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
+                    <li>Receipt images you upload</li>
+                    <li>Extracted text and structured data from those receipts</li>
+                    <li>Your Telegram user ID and messages sent to the bot</li>
+                  </ul>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    2. How We Use the Data
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-4">
+                    We use your data to:
+                  </p>
+                  <ul className="text-neutral-700 leading-relaxed mb-6 space-y-2">
+                    <li>Provide the receipt scanning functionality</li>
+                    <li>Improve recognition accuracy and service quality</li>
+                    <li>Prevent abuse and maintain system security</li>
+                  </ul>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    3. Data Sharing
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    We do not sell or rent your personal data.
+                    We may share data only if required by law or to protect our legal rights.
+                  </p>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    4. Data Retention
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    Data may be stored for as long as necessary for service operation and
+                    testing during the beta period, after which it may be deleted.
+                  </p>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    5. Security
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    We take reasonable measures to protect your data, but no system is
+                    completely secure. Use the service at your own risk.
+                  </p>
+
+                  <h2 className="text-2xl font-semibold text-neutral-800 mt-8 mb-4">
+                    6. Changes
+                  </h2>
+                  <p className="text-neutral-700 leading-relaxed mb-6">
+                    We may update this Privacy Policy at any time. Continued use of the bot
+                    after changes means you accept the new terms.
+                  </p>
+                </>
+              )}
             </div>
           </div>
         </div>
