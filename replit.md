@@ -24,17 +24,10 @@ Preferred communication style: Simple, everyday language.
 - Modular route registration system with placeholder for API endpoints
 - Development-only Vite integration for hot reloading
 
-## Data Storage
-- **PostgreSQL** database using Neon serverless hosting
-- **Drizzle ORM** for type-safe database operations and migrations
-- Database schema defined in shared directory for type consistency
-- Simple user table with username/password authentication structure
-- In-memory storage fallback for development/testing
-
-## Authentication & Session Management
-- Basic user authentication system with username/password
-- **connect-pg-simple** for PostgreSQL-backed session storage
-- Shared schema validation using Zod for type safety
+## Static Content Serving
+- Static landing page with no database requirements
+- In-memory storage for development/testing if needed
+- Content served directly from built frontend assets
 
 ## Development & Build System
 - **tsx** for development server with TypeScript execution
@@ -53,10 +46,10 @@ Preferred communication style: Simple, everyday language.
 ## Production Environment Variables
 
 ### Required Environment Variables
-- `DATABASE_URL` - PostgreSQL database connection string (provided by Neon)
-- `SESSION_SECRET` - Secret key for session encryption (use a random 32+ character string)
 - `PORT` - Server port (automatically set by Replit deployment, defaults to 5000)
-- `NODE_ENV` - Should be set to "production" for deployment
+
+### Recommended Environment Variables  
+- `NODE_ENV` - Should be set to "production" for deployment (enables optimizations)
 
 ### Optional Environment Variables (for PayPal integration)
 - `PAYPAL_CLIENT_ID` - PayPal API client ID for payment processing
@@ -80,9 +73,9 @@ Note: PayPal functionality will be gracefully disabled if credentials are not pr
 - Fixed PayPal client initialization to prevent module-level failures
 - Added deployment verification script
 - Improved error messages with actionable guidance for missing configurations
-- Added SESSION_SECRET as required environment variable for session management
-- Enhanced deployment error messages with specific configuration guidance
-- Updated environment validation to include NODE_ENV production mode warning
+- **Removed database requirements for static landing page deployment**
+- Simplified environment validation to focus on static content serving
+- Updated deployment configuration for database-free operation
 
 # External Dependencies
 

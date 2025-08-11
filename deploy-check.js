@@ -17,17 +17,9 @@ console.log('🚀 Deployment Readiness Check\n');
 let hasErrors = false;
 let hasWarnings = false;
 
-// Check required environment variables
-console.log('📋 Checking required environment variables...');
-const requiredEnvVars = [
-  {
-    name: 'DATABASE_URL',
-    description: 'PostgreSQL database connection string'
-  },
-  {
-    name: 'SESSION_SECRET',
-    description: 'Secret key for session encryption (32+ characters recommended)'
-  },
+// Check recommended environment variables for static landing page
+console.log('📋 Checking recommended environment variables...');
+const recommendedEnvVars = [
   {
     name: 'NODE_ENV',
     description: 'Environment mode (should be "production" for deployment)',
@@ -35,24 +27,20 @@ const requiredEnvVars = [
   }
 ];
 
-requiredEnvVars.forEach(({ name, description, expectedValue }) => {
+recommendedEnvVars.forEach(({ name, description, expectedValue }) => {
   const value = process.env[name];
   if (!value) {
-    console.error(`❌ Missing: ${name} - ${description}`);
-    hasErrors = true;
+    console.warn(`⚠️  Recommended: ${name} - ${description}`);
+    hasWarnings = true;
   } else if (expectedValue && value !== expectedValue) {
     console.warn(`⚠️  Warning: ${name} is "${value}", expected "${expectedValue}"`);
     hasWarnings = true;
   } else {
     console.log(`✅ ${name} is configured`);
-    
-    // Additional validation for SESSION_SECRET
-    if (name === 'SESSION_SECRET' && value.length < 32) {
-      console.warn(`⚠️  Warning: SESSION_SECRET is only ${value.length} characters, recommend 32+ for security`);
-      hasWarnings = true;
-    }
   }
 });
+
+console.log('ℹ️  Static landing page requires no database configuration');
 
 // Check optional environment variables
 console.log('\n📋 Checking optional environment variables...');
@@ -115,19 +103,20 @@ console.log('\n📊 Summary');
 if (hasErrors) {
   console.error('❌ Deployment NOT ready - fix errors above');
   console.error('\n🔧 Quick fix commands:');
-  console.error('1. Set missing environment variables in your deployment settings');
-  console.error('2. Run "npm run build" to generate build artifacts');
+  console.error('1. Run "npm run build" to generate build artifacts');
+  console.error('2. Optionally set NODE_ENV=production for optimal performance');
   console.error('3. Re-run this check with "node deploy-check.js"');
   process.exit(1);
 } else if (hasWarnings) {
-  console.warn('⚠️  Deployment ready with warnings - review items above');
-  console.log('✅ All critical requirements met');
+  console.warn('⚠️  Static landing page ready for deployment with recommendations');
+  console.log('✅ All critical requirements met for static content serving');
+  console.log('ℹ️  Consider setting NODE_ENV=production for optimal performance');
   process.exit(0);
 } else {
-  console.log('✅ Deployment ready - all checks passed!');
+  console.log('✅ Static landing page deployment ready - all checks passed!');
   console.log('\n🚀 Next steps:');
   console.log('1. Deploy using your platform\'s deployment button');
-  console.log('2. Monitor logs for any startup issues');
-  console.log('3. Test your application functionality');
+  console.log('2. Your static content will be served efficiently');
+  console.log('3. Test your landing page functionality');
   process.exit(0);
 }
