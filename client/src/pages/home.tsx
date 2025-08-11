@@ -962,7 +962,7 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">{currentContent.footer.legal}</h4>
               <ul className="space-y-1 sm:space-y-2 text-neutral-300 text-sm sm:text-base">
-                <li><a href="#" className="hover:text-white transition-colors">{currentContent.footer.terms}</a></li>
+                <li><Link href={`/terms${currentLanguage !== "עב" ? `?lang=${currentLanguage}` : ""}`} className="hover:text-white transition-colors">{currentContent.footer.terms}</Link></li>
                 <li><Link href={`/privacy${currentLanguage !== "עב" ? `?lang=${currentLanguage}` : ""}`} className="hover:text-white transition-colors">{currentContent.footer.privacy}</Link></li>
               </ul>
             </div>
