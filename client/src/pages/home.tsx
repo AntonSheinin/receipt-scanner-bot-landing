@@ -825,19 +825,18 @@ export default function Home() {
             {currentContent.cta.description}
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center max-w-md mx-auto">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center max-w-lg mx-auto">
             <Button 
               size="lg" 
-              className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105"
+              className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105 w-full sm:w-60"
               onClick={() => window.open('https://t.me/receipt_scanner_bot', '_blank')}
             >
               <Smartphone className={`w-5 h-5 sm:w-6 sm:h-6 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
               {currentContent.cta.button}
             </Button>
             <Button 
-              variant="outline" 
               size="lg" 
-              className="bg-white/10 hover:bg-white/20 text-white border-white/20 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200"
+              className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105 w-full sm:w-60"
               onClick={() => scrollToSection('contact')}
             >
               {currentContent.nav.contact}
