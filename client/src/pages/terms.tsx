@@ -29,8 +29,8 @@ export default function Terms() {
       direction: "rtl",
       nav: {
         features: "תכונות",
-        how: "איך זה עובד", 
-        about: "אודות",
+        howItWorks: "איך זה עובד",
+        examples: "דוגמאות",
         contact: "יצירת קשר"
       },
       termsPage: {
@@ -38,12 +38,11 @@ export default function Terms() {
         lastUpdated: "עודכן לאחרונה: 11 באוגוסט 2025"
       },
       footer: {
-        tagline: "הפכנו סריקת קבלות לחכמה ונוחה יותר מתמיד",
-        quickLinks: "קישורים מהירים", 
+        description: "בוט טלגרם מתקדם לסריקת קבלות וניתוח הוצאות",
+        copyright: "© 2025 Receipt Scanner Bot. כל הזכויות שמורות.",
         legal: "משפטי",
         terms: "תנאי שימוש",
-        privacy: "מדיניות פרטיות",
-        rights: "כל הזכויות שמורות."
+        privacy: "מדיניות פרטיות"
       }
     },
     "EN": {
@@ -52,8 +51,8 @@ export default function Terms() {
       direction: "ltr",
       nav: {
         features: "Features",
-        how: "How it Works",
-        about: "About", 
+        howItWorks: "How it Works",
+        examples: "Examples",
         contact: "Contact"
       },
       termsPage: {
@@ -61,12 +60,11 @@ export default function Terms() {
         lastUpdated: "Last updated: August 11, 2025"
       },
       footer: {
-        tagline: "Making receipt scanning smarter and more convenient than ever",
-        quickLinks: "Quick Links",
-        legal: "Legal", 
+        description: "Advanced Telegram bot for receipt scanning and expense analysis",
+        copyright: "© 2025 Receipt Scanner Bot. All rights reserved.",
+        legal: "Legal",
         terms: "Terms of Service",
-        privacy: "Privacy Policy",
-        rights: "All rights reserved."
+        privacy: "Privacy Policy"
       }
     },
     "РУ": {
@@ -75,8 +73,8 @@ export default function Terms() {
       direction: "ltr",
       nav: {
         features: "Функции",
-        how: "Как это работает",
-        about: "О нас",
+        howItWorks: "Как это работает",
+        examples: "Примеры",
         contact: "Контакты"
       },
       termsPage: {
@@ -84,12 +82,11 @@ export default function Terms() {
         lastUpdated: "Последнее обновление: 11 августа 2025 г."
       },
       footer: {
-        tagline: "Делаем сканирование чеков умнее и удобнее, чем когда-либо",
-        quickLinks: "Быстрые ссылки",
-        legal: "Правовая информация",
-        terms: "Условия использования", 
-        privacy: "Политика конфиденциальности",
-        rights: "Все права защищены."
+        description: "Продвинутый Telegram бот для сканирования чеков и анализа расходов",
+        copyright: "© 2025 Receipt Scanner Bot. Все права защищены.",
+        legal: "Правовые Вопросы",
+        terms: "Условия Использования",
+        privacy: "Политика Конфиденциальности"
       }
     }
   };
@@ -133,8 +130,8 @@ export default function Terms() {
             
             <div className="hidden lg:flex items-center gap-2 lg:gap-3 xl:gap-4">
               <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.features}</button>
-              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.how}</button>
-              <button onClick={() => scrollToSection('about')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.about}</button>
+              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.howItWorks}</button>
+              <button onClick={() => scrollToSection('examples')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.examples}</button>
               <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.contact}</button>
               
               {/* Language Selector */}
@@ -179,8 +176,8 @@ export default function Terms() {
                 {/* Navigation buttons in a compact grid */}
                 <div className="grid grid-cols-2 gap-2">
                   <button onClick={() => { scrollToSection('features'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.features}</button>
-                  <button onClick={() => { scrollToSection('how-it-works'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.how}</button>
-                  <button onClick={() => { scrollToSection('about'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.about}</button>
+                  <button onClick={() => { scrollToSection('how-it-works'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.howItWorks}</button>
+                  <button onClick={() => { scrollToSection('examples'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.examples}</button>
                   <button onClick={() => { scrollToSection('contact'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.contact}</button>
                 </div>
                 
@@ -397,7 +394,7 @@ export default function Terms() {
                 <span className="text-lg sm:text-xl font-bold">{currentContent.title}</span>
               </div>
               <p className="text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
-                {currentContent.footer.tagline}
+                {currentContent.footer.description}
               </p>
             </div>
             
@@ -410,10 +407,8 @@ export default function Terms() {
             </div>
           </div>
           
-          <div className="border-t border-neutral-700 mt-6 sm:mt-8 pt-4 sm:pt-6">
-            <p className="text-neutral-400 text-center text-xs sm:text-sm">
-              © 2025 {currentContent.title}. {currentContent.footer.rights}
-            </p>
+          <div className="border-t border-neutral-700 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-neutral-400">
+            <p className="text-xs sm:text-sm">{currentContent.footer.copyright}</p>
           </div>
         </div>
       </footer>
