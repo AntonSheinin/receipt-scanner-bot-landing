@@ -31,7 +31,7 @@ export default function Terms() {
         features: "תכונות",
         howItWorks: "איך זה עובד",
         examples: "דוגמאות",
-        contact: "יצירת קשר"
+        contact: "יצירת קשרים"
       },
       termsPage: {
         title: "הסכם בדיקות בטא ותנאי שימוש",
@@ -53,7 +53,7 @@ export default function Terms() {
         features: "Features",
         howItWorks: "How it Works",
         examples: "Examples",
-        contact: "Contact"
+        contact: "Contacts"
       },
       termsPage: {
         title: "Beta Testing Agreement and Terms of Service",

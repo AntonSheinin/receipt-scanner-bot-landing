@@ -58,7 +58,7 @@ export default function Home() {
         features: "תכונות",
         howItWorks: "איך זה עובד",
         examples: "דוגמאות",
-        contact: "צור קשר"
+        contact: "צור קשרים"
       },
       buttons: {
         startBot: "התחל עם הבוט",
@@ -168,7 +168,7 @@ export default function Home() {
         features: "Features",
         howItWorks: "How It Works",
         examples: "Examples",
-        contact: "Contact"
+        contact: "Contacts"
       },
       buttons: {
         startBot: "Start with Bot",
@@ -278,7 +278,7 @@ export default function Home() {
         features: "Функции",
         howItWorks: "Как Работает",
         examples: "Примеры",
-        contact: "Контакт"
+        contact: "Контакты"
       },
       buttons: {
         startBot: "Начать с Ботом",

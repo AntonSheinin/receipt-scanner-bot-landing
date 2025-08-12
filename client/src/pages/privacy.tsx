@@ -29,7 +29,7 @@ export default function Privacy() {
         features: "תכונות",
         howItWorks: "איך זה עובד",
         examples: "דוגמאות",
-        contact: "צור קשר"
+        contact: "צור קשרים"
       },
       footer: {
         description: "בוט טלגרם מתקדם לסריקת קבלות וניתוח הוצאות",
@@ -50,7 +50,7 @@ export default function Privacy() {
         features: "Features",
         howItWorks: "How It Works",
         examples: "Examples",
-        contact: "Contact"
+        contact: "Contacts"
       },
       footer: {
         description: "Advanced Telegram bot for receipt scanning and expense analysis",
