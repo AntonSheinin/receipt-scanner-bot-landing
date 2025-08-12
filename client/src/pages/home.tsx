@@ -922,7 +922,7 @@ export default function Home() {
                       <Mail className={`text-secondary text-xl sm:text-2xl flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2 sm:ml-3' : 'mr-2 sm:mr-3'}`} />
                       <div className="min-w-0">
                         <h4 className="font-semibold text-neutral-800 text-sm sm:text-base">{currentContent.contact.directEmail}</h4>
-                        <p className="text-neutral-600 text-xs sm:text-sm break-all">support@receiptscan.bot</p>
+                        <p className="text-neutral-600 text-xs sm:text-sm break-all">info@receiptscannerbot.com</p>
                       </div>
                     </div>
                   </div>
