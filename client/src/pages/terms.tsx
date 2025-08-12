@@ -116,12 +116,11 @@ export default function Terms() {
   };
 
   return (
-    <div className={`min-h-screen bg-white ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>
-      {/* Header Navigation */}
-      <nav className={`bg-gradient-to-r from-gray-800 to-gray-900 text-white sticky top-0 z-50 shadow-lg ${currentContent.direction === 'rtl' ? 'rtl' : 'ltr'}`} dir={currentContent.direction}>
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
-          <div className="flex items-center justify-between h-12 sm:h-14 lg:h-16">
-            {/* Logo/Brand */}
+    <div className="min-h-screen bg-neutral-50" dir={currentContent.direction}>
+      {/* Navigation - Same as home page */}
+      <nav className="bg-gray-300 shadow-sm border-b border-neutral-400 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
               <Link href={currentLanguage !== "עב" ? `/?lang=${currentLanguage}` : "/"} className="flex items-center">
                 <Receipt className={`text-primary text-xl sm:text-2xl ${currentContent.direction === 'rtl' ? 'ml-1 sm:ml-2' : 'mr-1 sm:mr-2'}`} />
@@ -389,32 +388,17 @@ export default function Terms() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-neutral-900 text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Logo & Tagline */}
-            <div className="md:col-span-2">
-              <div className="flex items-center space-x-2 rtl:space-x-reverse mb-4">
-                <div className="bg-emerald-600 p-2 rounded-lg">
-                  <Receipt className="h-6 w-6 text-white" />
-                </div>
-                <div className="text-xl font-bold">
-                  {currentContent.title}
-                </div>
+      <footer className="bg-neutral-800 text-white py-6 sm:py-8 md:py-10">
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="sm:col-span-2 lg:col-span-2">
+              <div className="flex items-center mb-3 sm:mb-4">
+                <Receipt className={`text-primary text-xl sm:text-2xl flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+                <span className="text-lg sm:text-xl font-bold">{currentContent.title}</span>
               </div>
-              <p className="text-neutral-300 leading-relaxed mb-6 max-w-md text-sm sm:text-base">
+              <p className="text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
                 {currentContent.footer.tagline}
               </p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">{currentContent.footer.quickLinks}</h4>
-              <ul className="space-y-1 sm:space-y-2 text-neutral-300 text-sm sm:text-base">
-                <li><button onClick={() => scrollToSection('features')} className="hover:text-white transition-colors">{currentContent.nav.features}</button></li>
-                <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-white transition-colors">{currentContent.nav.how}</button></li>
-                <li><button onClick={() => scrollToSection('about')} className="hover:text-white transition-colors">{currentContent.nav.about}</button></li>
-                <li><button onClick={() => scrollToSection('contact')} className="hover:text-white transition-colors">{currentContent.nav.contact}</button></li>
-              </ul>
             </div>
             
             <div>
@@ -426,7 +410,7 @@ export default function Terms() {
             </div>
           </div>
           
-          <div className="border-t border-neutral-800 pt-6 sm:pt-8 mt-8 sm:mt-12">
+          <div className="border-t border-neutral-700 mt-6 sm:mt-8 pt-4 sm:pt-6">
             <p className="text-neutral-400 text-center text-xs sm:text-sm">
               © 2025 {currentContent.title}. {currentContent.footer.rights}
             </p>
