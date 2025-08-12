@@ -108,8 +108,14 @@ export default function Terms() {
 
   const scrollToSection = (sectionId: string) => {
     // Navigate to home page with language and section
-    const homeUrl = currentLanguage !== "עב" ? `/?lang=${currentLanguage}#${sectionId}` : `/#${sectionId}`;
+    const homeUrl = currentLanguage !== "עب" ? `/?lang=${currentLanguage}#${sectionId}` : `/#${sectionId}`;
     window.location.href = homeUrl;
+  };
+
+  const goToHome = () => {
+    // Navigate to home page first section with language preserved
+    const languageParam = currentLanguage !== "עب" ? `?lang=${currentLanguage}` : "";
+    window.location.href = `/${languageParam}`;
   };
 
   return (
@@ -119,13 +125,13 @@ export default function Terms() {
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
-              <Link href={currentLanguage !== "עב" ? `/?lang=${currentLanguage}` : "/"} className="flex items-center">
+              <button onClick={goToHome} className="flex items-center cursor-pointer">
                 <Receipt className={`text-primary text-xl sm:text-2xl ${currentContent.direction === 'rtl' ? 'ml-1 sm:ml-2' : 'mr-1 sm:mr-2'}`} />
                 <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">{currentContent.title}</span>
                 <span className={`bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold animate-pulse ${currentContent.direction === 'rtl' ? 'mr-2' : 'ml-2'}`}>
                   BETA
                 </span>
-              </Link>
+              </button>
             </div>
             
             <div className="hidden lg:flex items-center gap-2 lg:gap-3 xl:gap-4">
