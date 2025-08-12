@@ -29,7 +29,7 @@ export default function Privacy() {
         features: "תכונות",
         howItWorks: "איך זה עובד",
         examples: "דוגמאות",
-        contact: "צור קשרים"
+        contact: "צור קשר"
       },
       footer: {
         description: "בוט טלגרם מתקדם לסריקת קבלות וניתוח הוצאות",
