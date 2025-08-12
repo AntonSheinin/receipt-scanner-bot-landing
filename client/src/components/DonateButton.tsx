@@ -101,7 +101,7 @@ export default function DonateButton({ language }: DonateButtonProps) {
                     onClick={() => handleAmountSelect(amount)}
                     className="text-sm"
                   >
-                    ${amount}
+                    ₪{amount}
                   </Button>
                 ))}
               </div>
