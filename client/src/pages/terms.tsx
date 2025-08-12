@@ -26,6 +26,7 @@ export default function Terms() {
     "עב": {
       title: "בוט סורק קבלות",
       subtitle: "שנה את דרך מעקב ההוצאות שלך",
+      direction: "rtl",
       nav: {
         features: "תכונות",
         how: "איך זה עובד", 
@@ -48,6 +49,7 @@ export default function Terms() {
     "EN": {
       title: "Receipt Scanner Bot", 
       subtitle: "Transform your expense tracking experience",
+      direction: "ltr",
       nav: {
         features: "Features",
         how: "How it Works",
@@ -70,6 +72,7 @@ export default function Terms() {
     "РУ": {
       title: "Бот Сканер Чеков",
       subtitle: "Измените свой опыт отслеживания расходов", 
+      direction: "ltr",
       nav: {
         features: "Функции",
         how: "Как это работает",
@@ -114,170 +117,113 @@ export default function Terms() {
 
   return (
     <div className={`min-h-screen bg-white ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>
-      {/* Header */}
-      <header className="bg-white/95 backdrop-blur-sm border-b border-neutral-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            {/* Logo */}
-            <Link href={currentLanguage !== "עב" ? `/?lang=${currentLanguage}` : "/"} className="flex items-center space-x-2 rtl:space-x-reverse">
-              <div className="bg-emerald-600 p-2 rounded-lg">
-                <Receipt className="h-6 w-6 text-white" />
-              </div>
-              <div className="text-xl font-bold text-neutral-800">
-                {currentContent.title}
-              </div>
-            </Link>
-
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center space-x-8 rtl:space-x-reverse">
-              <button 
-                onClick={() => scrollToSection('features')}
-                className="text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
-              >
-                {currentContent.nav.features}
-              </button>
-              <button 
-                onClick={() => scrollToSection('how-it-works')}
-                className="text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
-              >
-                {currentContent.nav.how}
-              </button>
-              <button 
-                onClick={() => scrollToSection('about')}
-                className="text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
-              >
-                {currentContent.nav.about}
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')}
-                className="text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
-              >
-                {currentContent.nav.contact}
-              </button>
-
-              {/* Language Switcher */}
-              <div className="flex items-center space-x-2 rtl:space-x-reverse border-l border-neutral-300 pl-6 rtl:pl-0 rtl:pr-6 rtl:border-l-0 rtl:border-r">
-                <button
-                  onClick={() => changeLanguage("עב")}
-                  className={`px-2 py-1 rounded text-sm transition-colors ${
-                    currentLanguage === "עב" 
-                      ? "bg-emerald-100 text-emerald-700 font-medium" 
-                      : "text-neutral-500 hover:text-neutral-700"
-                  }`}
+      {/* Header Navigation */}
+      <nav className={`bg-gradient-to-r from-gray-800 to-gray-900 text-white sticky top-0 z-50 shadow-lg ${currentContent.direction === 'rtl' ? 'rtl' : 'ltr'}`} dir={currentContent.direction}>
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
+          <div className="flex items-center justify-between h-12 sm:h-14 lg:h-16">
+            {/* Logo/Brand */}
+            <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
+              <Link href={currentLanguage !== "עב" ? `/?lang=${currentLanguage}` : "/"} className="flex items-center">
+                <Receipt className={`text-primary text-xl sm:text-2xl ${currentContent.direction === 'rtl' ? 'ml-1 sm:ml-2' : 'mr-1 sm:mr-2'}`} />
+                <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">{currentContent.title}</span>
+                <span className={`bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold animate-pulse ${currentContent.direction === 'rtl' ? 'mr-2' : 'ml-2'}`}>
+                  BETA
+                </span>
+              </Link>
+            </div>
+            
+            <div className="hidden lg:flex items-center gap-2 lg:gap-3 xl:gap-4">
+              <button onClick={() => scrollToSection('features')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.features}</button>
+              <button onClick={() => scrollToSection('how-it-works')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.how}</button>
+              <button onClick={() => scrollToSection('about')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.about}</button>
+              <button onClick={() => scrollToSection('contact')} className="text-sm lg:text-base text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 px-3 lg:px-4 py-2 rounded-lg shadow-sm hover:shadow-md whitespace-nowrap font-medium">{currentContent.nav.contact}</button>
+              
+              {/* Language Selector */}
+              <div className="flex items-center bg-white rounded-lg border border-neutral-300 overflow-hidden">
+                <button 
+                  onClick={() => changeLanguage("עב")} 
+                  className={`px-2 py-1 text-xs font-medium transition-colors ${currentLanguage === "עב" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
                 >
                   עב
                 </button>
-                <button
-                  onClick={() => changeLanguage("EN")}
-                  className={`px-2 py-1 rounded text-sm transition-colors ${
-                    currentLanguage === "EN" 
-                      ? "bg-emerald-100 text-emerald-700 font-medium" 
-                      : "text-neutral-500 hover:text-neutral-700"
-                  }`}
-                >
-                  EN
-                </button>
-                <button
-                  onClick={() => changeLanguage("РУ")}
-                  className={`px-2 py-1 rounded text-sm transition-colors ${
-                    currentLanguage === "РУ" 
-                      ? "bg-emerald-100 text-emerald-700 font-medium" 
-                      : "text-neutral-500 hover:text-neutral-700"
-                  }`}
+                <div className="w-px h-4 bg-neutral-300"></div>
+                <button 
+                  onClick={() => changeLanguage("РУ")} 
+                  className={`px-2 py-1 text-xs font-medium transition-colors ${currentLanguage === "РУ" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
                 >
                   РУ
                 </button>
+                <div className="w-px h-4 bg-neutral-300"></div>
+                <button 
+                  onClick={() => changeLanguage("EN")} 
+                  className={`px-2 py-1 text-xs font-medium transition-colors ${currentLanguage === "EN" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                >
+                  EN
+                </button>
               </div>
-            </nav>
-
-            {/* Mobile Menu Button */}
-            <div className="md:hidden">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="text-neutral-600"
-              >
-                {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-              </Button>
             </div>
+            
+            <Button
+              variant="ghost"
+              size="sm"
+              className="lg:hidden w-8 h-8 p-0"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </Button>
           </div>
-
-          {/* Mobile Menu */}
+          
+          {/* Mobile/Tablet Menu */}
           {mobileMenuOpen && (
-            <div className="md:hidden pb-4 border-t border-neutral-200 mt-4 pt-4">
-              <div className="flex flex-col space-y-4">
-                <button 
-                  onClick={() => { scrollToSection('features'); setMobileMenuOpen(false); }}
-                  className="text-neutral-600 hover:text-neutral-900 transition-colors text-right rtl:text-left"
-                >
-                  {currentContent.nav.features}
-                </button>
-                <button 
-                  onClick={() => { scrollToSection('how-it-works'); setMobileMenuOpen(false); }}
-                  className="text-neutral-600 hover:text-neutral-900 transition-colors text-right rtl:text-left"
-                >
-                  {currentContent.nav.how}
-                </button>
-                <button 
-                  onClick={() => { scrollToSection('about'); setMobileMenuOpen(false); }}
-                  className="text-neutral-600 hover:text-neutral-900 transition-colors text-right rtl:text-left"
-                >
-                  {currentContent.nav.about}
-                </button>
-                <button 
-                  onClick={() => { scrollToSection('contact'); setMobileMenuOpen(false); }}
-                  className="text-neutral-600 hover:text-neutral-900 transition-colors text-right rtl:text-left"
-                >
-                  {currentContent.nav.contact}
-                </button>
+            <div className="lg:hidden py-3 sm:py-4 border-t border-neutral-400 bg-gray-300">
+              <div className="space-y-3">
+                {/* Navigation buttons in a compact grid */}
+                <div className="grid grid-cols-2 gap-2">
+                  <button onClick={() => { scrollToSection('features'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.features}</button>
+                  <button onClick={() => { scrollToSection('how-it-works'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.how}</button>
+                  <button onClick={() => { scrollToSection('about'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.about}</button>
+                  <button onClick={() => { scrollToSection('contact'); setMobileMenuOpen(false); }} className={`text-xs sm:text-sm text-white bg-blue-500 hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 py-2 px-2 sm:px-3 rounded-lg shadow-sm font-medium ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.nav.contact}</button>
+                </div>
                 
-                {/* Mobile Language Switcher */}
-                <div className="flex justify-center space-x-4 rtl:space-x-reverse pt-4 border-t border-neutral-200">
-                  <button
-                    onClick={() => { changeLanguage("עב"); setMobileMenuOpen(false); }}
-                    className={`px-3 py-1 rounded text-sm transition-colors ${
-                      currentLanguage === "עב" 
-                        ? "bg-emerald-100 text-emerald-700 font-medium" 
-                        : "text-neutral-500 hover:text-neutral-700"
-                    }`}
-                  >
-                    עברית
-                  </button>
-                  <button
-                    onClick={() => { changeLanguage("EN"); setMobileMenuOpen(false); }}
-                    className={`px-3 py-1 rounded text-sm transition-colors ${
-                      currentLanguage === "EN" 
-                        ? "bg-emerald-100 text-emerald-700 font-medium" 
-                        : "text-neutral-500 hover:text-neutral-700"
-                    }`}
-                  >
-                    English
-                  </button>
-                  <button
-                    onClick={() => { changeLanguage("РУ"); setMobileMenuOpen(false); }}
-                    className={`px-3 py-1 rounded text-sm transition-colors ${
-                      currentLanguage === "РУ" 
-                        ? "bg-emerald-100 text-emerald-700 font-medium" 
-                        : "text-neutral-500 hover:text-neutral-700"
-                    }`}
-                  >
-                    Русский
-                  </button>
+                {/* Mobile Language Selector */}
+                <div className="flex justify-center">
+                  <div className="flex items-center bg-white rounded-lg border border-neutral-300 overflow-hidden w-fit">
+                    <button 
+                      onClick={() => { changeLanguage("עב"); setMobileMenuOpen(false); }} 
+                      className={`px-3 py-1.5 text-xs font-medium transition-colors ${currentLanguage === "עב" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                    >
+                      עב
+                    </button>
+                    <div className="w-px h-4 bg-neutral-300"></div>
+                    <button 
+                      onClick={() => { changeLanguage("РУ"); setMobileMenuOpen(false); }} 
+                      className={`px-3 py-1.5 text-xs font-medium transition-colors ${currentLanguage === "РУ" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                    >
+                      РУ
+                    </button>
+                    <div className="w-px h-4 bg-neutral-300"></div>
+                    <button 
+                      onClick={() => { changeLanguage("EN"); setMobileMenuOpen(false); }} 
+                      className={`px-3 py-1.5 text-xs font-medium transition-colors ${currentLanguage === "EN" ? "bg-green-500 text-white" : "hover:bg-neutral-100 text-neutral-700"}`}
+                    >
+                      EN
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           )}
         </div>
-      </header>
+      </nav>
 
       {/* Terms Content */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white">
-          <div className="text-center mb-12">
-            <h1 className="text-3xl sm:text-4xl font-bold text-neutral-800 mb-4">
+      <main className="bg-gradient-to-br from-blue-50 to-indigo-100 py-12 sm:py-16 md:py-20 lg:py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-lg shadow-sm border border-neutral-200 p-6 sm:p-8 lg:p-12">
+            <h1 className="text-3xl sm:text-4xl font-bold text-neutral-800 mb-6">
               {currentContent.termsPage.title}
             </h1>
+            
             <p className="text-neutral-600 mb-8">
               {currentContent.termsPage.lastUpdated}
             </p>
