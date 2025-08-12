@@ -9,11 +9,11 @@ interface DonateButtonProps {
 }
 
 export default function DonateButton({ language }: DonateButtonProps) {
-  const [selectedAmount, setSelectedAmount] = useState("36.00");
+  const [selectedAmount, setSelectedAmount] = useState("10.00");
   const [customAmount, setCustomAmount] = useState("");
   const [showPayPal, setShowPayPal] = useState(false);
 
-  const predefinedAmounts = ["18.00", "36.00", "90.00", "180.00"];
+  const predefinedAmounts = ["5.00", "10.00", "20.00", "50.00"];
 
   const handleAmountSelect = (amount: string) => {
     setSelectedAmount(amount);
