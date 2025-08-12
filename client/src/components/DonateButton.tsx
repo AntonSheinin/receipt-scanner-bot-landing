@@ -9,11 +9,11 @@ interface DonateButtonProps {
 }
 
 export default function DonateButton({ language }: DonateButtonProps) {
-  const [selectedAmount, setSelectedAmount] = useState("10.00");
+  const [selectedAmount, setSelectedAmount] = useState("36.00");
   const [customAmount, setCustomAmount] = useState("");
   const [showPayPal, setShowPayPal] = useState(false);
 
-  const predefinedAmounts = ["5.00", "10.00", "25.00", "50.00"];
+  const predefinedAmounts = ["18.00", "36.00", "90.00", "180.00"];
 
   const handleAmountSelect = (amount: string) => {
     setSelectedAmount(amount);
@@ -116,7 +116,7 @@ export default function DonateButton({ language }: DonateButtonProps) {
                   onChange={handleCustomAmountChange}
                   className={`w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent ${currentLang.direction === 'rtl' ? 'text-right' : 'text-left'}`}
                 />
-                <span className={`absolute top-2 text-neutral-500 ${currentLang.direction === 'rtl' ? 'left-3' : 'right-3'}`}>$</span>
+                <span className={`absolute top-2 text-neutral-500 ${currentLang.direction === 'rtl' ? 'left-3' : 'right-3'}`}>₪</span>
               </div>
             </div>
 
@@ -126,14 +126,14 @@ export default function DonateButton({ language }: DonateButtonProps) {
               className="w-full bg-neutral-600 hover:bg-neutral-700 text-white py-2 text-sm font-normal"
             >
               <Gift className={`w-4 h-4 ${currentLang.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
-              {currentLang.donateButton} ${currentAmount || "0.00"}
+              {currentLang.donateButton} ₪{currentAmount || "0.00"}
             </Button>
           </div>
         ) : (
           <div className="space-y-4">
             <div className="text-center">
               <p className="text-lg font-medium text-neutral-800 mb-2">
-                {currentLang.donationOf} ${currentAmount}
+                {currentLang.donationOf} ₪{currentAmount}
               </p>
               <p className="text-sm text-neutral-600 mb-4">
                 {currentLang.completePayment}
@@ -143,7 +143,7 @@ export default function DonateButton({ language }: DonateButtonProps) {
             <div className="flex justify-center">
               <PayPalButton 
                 amount={currentAmount} 
-                currency="USD" 
+                currency="ILS" 
                 intent="CAPTURE" 
               />
             </div>
