@@ -521,7 +521,7 @@ export default function Home() {
                   <Button 
                     size="lg" 
                     className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105 flex-1 sm:w-48"
-                    onClick={() => window.open('https://t.me/receipt_scanner_bot', '_blank', 'noopener,noreferrer')}
+                    onClick={() => window.open('https://t.me/the_receipt_scanner_bot', '_blank', 'noopener,noreferrer')}
                   >
                     {currentContent.buttons.startBot}
                   </Button>
@@ -843,7 +843,7 @@ export default function Home() {
             <Button 
               size="lg" 
               className="bg-secondary hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg transition-all duration-200 transform hover:scale-105 w-full sm:w-60"
-              onClick={() => window.open('https://t.me/receipt_scanner_bot', '_blank', 'noopener,noreferrer')}
+              onClick={() => window.open('https://t.me/the_receipt_scanner_bot', '_blank', 'noopener,noreferrer')}
             >
               <Smartphone className={`w-5 h-5 sm:w-6 sm:h-6 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
               {currentContent.cta.button}
