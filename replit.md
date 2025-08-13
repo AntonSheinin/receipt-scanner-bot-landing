@@ -47,9 +47,7 @@ Preferred communication style: Simple, everyday language.
 
 ### Required Environment Variables
 - `PORT` - Server port (automatically set by Replit deployment, defaults to 5000)
-
-### Recommended Environment Variables  
-- `NODE_ENV` - Should be set to "production" for deployment (enables optimizations)
+- `NODE_ENV` - Must be set to "production" for Cloud Run deployment (required by platform)
 
 ### Optional Environment Variables (for PayPal integration)
 - `PAYPAL_CLIENT_ID` - PayPal API client ID for payment processing
@@ -67,15 +65,15 @@ Note: PayPal functionality will be gracefully disabled if credentials are not pr
 - Checks for required environment variables and build artifacts
 - Validates runtime environment configuration
 
-## Recent Changes (August 11, 2025)
-- Added production environment variable validation
-- Implemented graceful error handling for missing PayPal credentials
-- Fixed PayPal client initialization to prevent module-level failures
-- Added deployment verification script
-- Improved error messages with actionable guidance for missing configurations
-- **Removed database requirements for static landing page deployment**
-- Simplified environment validation to focus on static content serving
-- Updated deployment configuration for database-free operation
+## Recent Changes (August 13, 2025)
+- Updated deployment configuration to address Cloud Run deployment failures
+- Created `.env.example` file with proper environment variable documentation
+- Enhanced deployment documentation with specific Cloud Run troubleshooting
+- Made NODE_ENV=production a required (not recommended) environment variable
+- Updated deploy-check.js script to properly validate Cloud Run requirements
+- Clarified that SESSION_SECRET is not currently needed (sessions not implemented)
+- Removed incorrect SESSION_SECRET requirement from deployment docs
+- **Fixed deployment readiness validation for Cloud Run platform**
 
 # External Dependencies
 

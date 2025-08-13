@@ -17,19 +17,23 @@ console.log('🚀 Deployment Readiness Check\n');
 let hasErrors = false;
 let hasWarnings = false;
 
-// Check recommended environment variables for static landing page
-console.log('📋 Checking recommended environment variables...');
-const recommendedEnvVars = [
+// Check required environment variables for Cloud Run deployment
+console.log('📋 Checking required environment variables...');
+const requiredEnvVars = [
   {
     name: 'NODE_ENV',
-    description: 'Environment mode (should be "production" for deployment)',
-    expectedValue: 'production'
+    description: 'Environment mode (required to be "production" for Cloud Run deployment)',
+    expectedValue: 'production',
+    required: true
   }
 ];
 
-recommendedEnvVars.forEach(({ name, description, expectedValue }) => {
+requiredEnvVars.forEach(({ name, description, expectedValue, required }) => {
   const value = process.env[name];
-  if (!value) {
+  if (!value && required) {
+    console.error(`❌ Required: ${name} - ${description}`);
+    hasErrors = true;
+  } else if (!value) {
     console.warn(`⚠️  Recommended: ${name} - ${description}`);
     hasWarnings = true;
   } else if (expectedValue && value !== expectedValue) {
@@ -112,7 +116,7 @@ if (hasErrors) {
   console.error('❌ Deployment NOT ready - fix errors above');
   console.error('\n🔧 Quick fix commands:');
   console.error('1. Run "npm run build" to generate build artifacts');
-  console.error('2. Optionally set NODE_ENV=production for optimal performance');
+  console.error('2. Set NODE_ENV=production in your deployment platform environment variables');
   console.error('3. Re-run this check with "node deploy-check.js"');
   process.exit(1);
 } else if (hasWarnings) {

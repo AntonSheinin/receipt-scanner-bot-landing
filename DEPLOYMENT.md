@@ -8,23 +8,20 @@ Since this is a static landing page, deployment is much simpler - no database or
 
 ## Step-by-Step Deployment Instructions
 
-### 1. Optional Environment Variable
+### 1. REQUIRED: Set Environment Variables in Your Deployment Platform
 
-For optimal performance, set this environment variable in your deployment platform:
+To resolve the Cloud Run deployment error, you **must** set these environment variables in your deployment platform:
 
-#### NODE_ENV (Recommended)
+#### Essential Variables for Deployment Success
 ```
 Variable Name: NODE_ENV
 Variable Value: production
 ```
-**Why this helps:**
-- Enables production optimizations
-- Disables development-only features  
-- Improves performance and security
 
-### 2. Optional PayPal Configuration
+**Critical:** Cloud Run requires NODE_ENV=production to be explicitly set for optimal deployment.
 
-If you want payment/donation functionality, you can add:
+#### Optional PayPal Configuration
+If you want payment/donation functionality, you can also add:
 ```
 Variable Name: PAYPAL_CLIENT_ID
 Variable Value: your-paypal-client-id
@@ -34,6 +31,14 @@ Variable Value: your-paypal-client-secret
 ```
 
 **Note:** PayPal features will be automatically disabled if these are not provided - the site will work perfectly without them.
+
+### 2. How to Set Environment Variables in Replit Deployment
+
+1. Go to your Replit deployment dashboard
+2. Navigate to "Environment Variables" or "Secrets" section
+3. Add each variable with its exact name and value
+4. Save the configuration
+5. Redeploy your application
 
 ### 3. Build Your Application
 
@@ -72,15 +77,28 @@ PAYPAL_CLIENT_SECRET="optional-paypal-client-secret"
 
 ## Troubleshooting
 
+### Cloud Run Deployment Errors
+
+#### Error: "Missing NODE_ENV environment variable"
+**Solution:** Set NODE_ENV=production in your deployment platform's environment variables
+
+#### Error: "runtime configuration error prevents startup"
+**Solution:** Ensure NODE_ENV is set to "production" in environment variables
+
+#### Error: "Application expects production environment settings"
+**Solution:** Verify NODE_ENV=production is properly configured in your deployment platform
+
 ### If deployment still fails:
 1. Check deployment logs for specific error messages
-2. Verify all environment variables are correctly set
-3. Ensure DATABASE_URL connection string is valid and accessible
-4. Run `node deploy-check.js` to identify remaining issues
+2. Verify all environment variables are correctly set in the deployment platform
+3. Run `node deploy-check.js` locally to identify configuration issues
+4. Ensure you've clicked "Deploy" after setting environment variables
 
 ### Common Issues:
 - **Build errors**: Run `npm run build` locally to identify build issues
 - **Static assets not loading**: Ensure build artifacts are generated correctly
+- **Environment variables not working**: Double-check variable names are exact (case-sensitive)
+- **PayPal errors**: Either provide valid PayPal credentials or leave them unset (features will disable gracefully)
 
 ## Support
 
