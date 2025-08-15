@@ -8,6 +8,7 @@ import {
   Menu,
   X
 } from "lucide-react";
+import faviconLogo from "../assets/favicon-logo.png";
 
 export default function Terms() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -126,7 +127,7 @@ export default function Terms() {
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
               <button onClick={goToHome} className="flex items-center cursor-pointer">
-                <Receipt className={`text-primary text-xl sm:text-2xl ${currentContent.direction === 'rtl' ? 'ml-1 sm:ml-2' : 'mr-1 sm:mr-2'}`} />
+                <img src={faviconLogo} alt="Receipt Scanner Bot Logo" className={`w-6 h-6 sm:w-8 sm:h-8 ${currentContent.direction === 'rtl' ? 'ml-1 sm:ml-2' : 'mr-1 sm:mr-2'}`} />
                 <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">{currentContent.title}</span>
                 <span className={`bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold animate-pulse ${currentContent.direction === 'rtl' ? 'mr-2' : 'ml-2'}`}>
                   BETA
