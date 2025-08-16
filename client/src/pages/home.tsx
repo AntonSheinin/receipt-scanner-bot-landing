@@ -5,6 +5,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,6 +40,12 @@ import simpleReceiptLogo from "../assets/simple-receipt-logo.png";
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState("עב");
+  const [contactForm, setContactForm] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
+  const { toast } = useToast();
 
   // Read language from URL parameters on component mount
   useEffect(() => {
@@ -394,6 +402,59 @@ export default function Home() {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Contact form submission
+  const contactMutation = useMutation({
+    mutationFn: async (data: { name: string; email: string; message: string }) => {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+      
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Failed to send message');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Message sent!",
+        description: "Thank you for your message. We'll get back to you soon.",
+      });
+      setContactForm({ name: "", email: "", message: "" });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    }
+  });
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!contactForm.name || !contactForm.email || !contactForm.message) {
+      toast({
+        title: "Error",
+        description: "Please fill in all fields",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    contactMutation.mutate(contactForm);
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    setContactForm(prev => ({ ...prev, [field]: value }));
   };
 
   return (
@@ -903,21 +964,45 @@ export default function Home() {
               <Card className="shadow-lg">
                 <CardContent className="p-4 sm:p-6 md:p-8">
                   <h3 className="text-lg sm:text-xl font-semibold text-neutral-800 mb-4 sm:mb-6">{currentContent.contact.formTitle}</h3>
-                  <form className="space-y-3 sm:space-y-4">
+                  <form onSubmit={handleContactSubmit} className="space-y-3 sm:space-y-4">
                     <div>
                       <Label className={`block text-sm font-medium text-neutral-700 mb-2 ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.contact.name}</Label>
-                      <Input placeholder={currentContent.contact.name} className={`text-sm sm:text-base ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} />
+                      <Input 
+                        value={contactForm.name}
+                        onChange={(e) => handleInputChange('name', e.target.value)}
+                        placeholder={currentContent.contact.name} 
+                        className={`text-sm sm:text-base ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} 
+                        required
+                      />
                     </div>
                     <div>
                       <Label className={`block text-sm font-medium text-neutral-700 mb-2 ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.contact.email}</Label>
-                      <Input type="email" placeholder="your@email.com" className={`text-sm sm:text-base ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} />
+                      <Input 
+                        type="email" 
+                        value={contactForm.email}
+                        onChange={(e) => handleInputChange('email', e.target.value)}
+                        placeholder="your@email.com" 
+                        className={`text-sm sm:text-base ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} 
+                        required
+                      />
                     </div>
                     <div>
                       <Label className={`block text-sm font-medium text-neutral-700 mb-2 ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`}>{currentContent.contact.message}</Label>
-                      <Textarea rows={4} placeholder={currentContent.contact.message} className={`text-sm sm:text-base resize-none ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} />
+                      <Textarea 
+                        rows={4} 
+                        value={contactForm.message}
+                        onChange={(e) => handleInputChange('message', e.target.value)}
+                        placeholder={currentContent.contact.message} 
+                        className={`text-sm sm:text-base resize-none ${currentContent.direction === 'rtl' ? 'text-right' : 'text-left'}`} 
+                        required
+                      />
                     </div>
-                    <Button type="submit" className="w-full text-sm sm:text-base py-2 sm:py-3">
-                      {currentContent.contact.submit}
+                    <Button 
+                      type="submit" 
+                      disabled={contactMutation.isPending}
+                      className="w-full text-sm sm:text-base py-2 sm:py-3"
+                    >
+                      {contactMutation.isPending ? "Sending..." : currentContent.contact.submit}
                     </Button>
                   </form>
                   
