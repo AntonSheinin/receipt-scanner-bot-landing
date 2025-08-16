@@ -9,7 +9,7 @@ interface ContactFormData {
 // Configure Gmail SMTP (free option)
 function createTransporter() {
   // Use Gmail SMTP or any other SMTP service
-  return nodemailer.createTransporter({
+  return nodemailer.createTransport({
     service: 'gmail',
     auth: {
       user: process.env.GMAIL_USER || process.env.SMTP_USER, // Your Gmail address
