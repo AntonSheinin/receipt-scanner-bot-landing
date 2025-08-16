@@ -145,7 +145,15 @@ export default function Home() {
         formTitle: "שלח לנו הודעה",
         directEmail: "אימייל ישיר",
         donateTitle: "תמיכה בפרויקט",
-        donateDescription: "עזור לנו להמשיך לפתח ולשפר את הבוט עבורך"
+        donateDescription: "עזור לנו להמשיך לפתח ולשפר את הבוט עבורך",
+        messages: {
+          success: "ההודעה נשלחה בהצלחה!",
+          successDesc: "תודה על פנייתך. נחזור אליך בהקדם.",
+          error: "שגיאה",
+          errorDesc: "לא הצלחנו לשלוח את ההודעה. אנא נסה שוב.",
+          fillFields: "אנא מלא את כל השדות",
+          sending: "שולח..."
+        }
       },
       footer: {
         description: "בוט טלגרם מתקדם לסריקת קבלות וניתוח הוצאות",
@@ -255,7 +263,15 @@ export default function Home() {
         formTitle: "Send us a message",
         directEmail: "Direct Email",
         donateTitle: "Support the Project",
-        donateDescription: "Help us continue developing and improving the bot for you"
+        donateDescription: "Help us continue developing and improving the bot for you",
+        messages: {
+          success: "Message sent!",
+          successDesc: "Thank you for your message. We'll get back to you soon.",
+          error: "Error",
+          errorDesc: "Failed to send message. Please try again.",
+          fillFields: "Please fill in all fields",
+          sending: "Sending..."
+        }
       },
       footer: {
         description: "Advanced Telegram bot for receipt scanning and expense analysis",
@@ -365,7 +381,15 @@ export default function Home() {
         formTitle: "Отправить Сообщение",
         directEmail: "Прямая Почта",
         donateTitle: "Поддержать Проект", 
-        donateDescription: "Помогите нам продолжать разрабатывать и улучшать бота для вас"
+        donateDescription: "Помогите нам продолжать разрабатывать и улучшать бота для вас",
+        messages: {
+          success: "Сообщение отправлено!",
+          successDesc: "Спасибо за ваше сообщение. Мы скоро свяжемся с вами.",
+          error: "Ошибка",
+          errorDesc: "Не удалось отправить сообщение. Пожалуйста, попробуйте еще раз.",
+          fillFields: "Пожалуйста, заполните все поля",
+          sending: "Отправка..."
+        }
       },
       footer: {
         description: "Продвинутый Telegram бот для сканирования чеков и анализа расходов",
@@ -424,15 +448,15 @@ export default function Home() {
     },
     onSuccess: () => {
       toast({
-        title: "Message sent!",
-        description: "Thank you for your message. We'll get back to you soon.",
+        title: currentContent.contact.messages.success,
+        description: currentContent.contact.messages.successDesc,
       });
       setContactForm({ name: "", email: "", message: "" });
     },
     onError: (error: Error) => {
       toast({
-        title: "Error",
-        description: error.message || "Failed to send message. Please try again.",
+        title: currentContent.contact.messages.error,
+        description: error.message || currentContent.contact.messages.errorDesc,
         variant: "destructive",
       });
     }
@@ -443,8 +467,8 @@ export default function Home() {
     
     if (!contactForm.name || !contactForm.email || !contactForm.message) {
       toast({
-        title: "Error",
-        description: "Please fill in all fields",
+        title: currentContent.contact.messages.error,
+        description: currentContent.contact.messages.fillFields,
         variant: "destructive",
       });
       return;
@@ -1002,7 +1026,7 @@ export default function Home() {
                       disabled={contactMutation.isPending}
                       className="w-full text-sm sm:text-base py-2 sm:py-3"
                     >
-                      {contactMutation.isPending ? "Sending..." : currentContent.contact.submit}
+                      {contactMutation.isPending ? currentContent.contact.messages.sending : currentContent.contact.submit}
                     </Button>
                   </form>
                   
