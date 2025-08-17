@@ -111,7 +111,7 @@ export default function Privacy() {
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-reverse space-x-2 sm:space-x-4">
               <button onClick={goToHome} className="flex items-center cursor-pointer">
-                <img src={receiptScannerBotLogo} alt="Receipt Scanner Bot Logo" className={`w-6 h-6 sm:w-8 sm:h-8 ${currentContent.direction === 'rtl' ? 'ml-1 sm:ml-2' : 'mr-1 sm:mr-2'}`} />
+                <img src={receiptScannerBotLogo} alt="Receipt Scanner Bot Logo" className={`w-10 h-10 sm:w-12 sm:h-12 ${currentContent.direction === 'rtl' ? 'ml-1 sm:ml-2' : 'mr-1 sm:mr-2'}`} />
                 <span className="text-lg sm:text-xl font-bold text-neutral-800 truncate">{currentContent.title}</span>
                 <span className={`bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold animate-pulse ${currentContent.direction === 'rtl' ? 'mr-2' : 'ml-2'}`}>
                   BETA
