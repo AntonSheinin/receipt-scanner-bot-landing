@@ -400,7 +400,7 @@ export default function Privacy() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             <div className="sm:col-span-2 lg:col-span-2">
               <div className="flex items-center mb-3 sm:mb-4">
-                <img src={receiptScannerBotLogo} alt="Receipt Scanner Bot Logo" className={`w-6 h-6 sm:w-8 sm:h-8 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+                <img src={receiptScannerBotLogo} alt="Receipt Scanner Bot Logo" className={`w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
                 <span className="text-lg sm:text-xl font-bold">{currentContent.title}</span>
               </div>
               <p className="text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
