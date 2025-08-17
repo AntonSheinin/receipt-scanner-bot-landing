@@ -397,7 +397,7 @@ export default function Terms() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             <div className="sm:col-span-2 lg:col-span-2">
               <div className="flex items-center mb-3 sm:mb-4">
-                <Receipt className={`text-primary text-xl sm:text-2xl flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
+                <img src={receiptScannerBotLogo} alt="Receipt Scanner Bot Logo" className={`w-6 h-6 sm:w-8 sm:h-8 flex-shrink-0 ${currentContent.direction === 'rtl' ? 'ml-2' : 'mr-2'}`} />
                 <span className="text-lg sm:text-xl font-bold">{currentContent.title}</span>
               </div>
               <p className="text-neutral-300 mb-4 leading-relaxed text-sm sm:text-base">
