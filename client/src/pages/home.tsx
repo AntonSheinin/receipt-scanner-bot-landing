@@ -755,8 +755,11 @@ export default function Home() {
                 <div className="bg-primary text-white w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center text-xl sm:text-2xl font-bold mx-auto">
                   1
                 </div>
-                <div className="hidden lg:block absolute top-8 sm:top-10 -left-8 sm:-left-12 text-primary">
-                  <ArrowLeft className="text-2xl sm:text-3xl" />
+                <div className={`hidden lg:block absolute top-8 sm:top-10 text-primary ${currentContent.direction === 'rtl' ? '-right-8 sm:-right-12' : '-left-8 sm:-left-12'}`}>
+                  {currentContent.direction === 'rtl' ? 
+                    <ArrowLeft className="text-2xl sm:text-3xl transform rotate-180" /> : 
+                    <ArrowLeft className="text-2xl sm:text-3xl" />
+                  }
                 </div>
               </div>
               <img 
@@ -775,8 +778,11 @@ export default function Home() {
                 <div className="bg-secondary text-white w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center text-xl sm:text-2xl font-bold mx-auto">
                   2
                 </div>
-                <div className="hidden lg:block absolute top-8 sm:top-10 -left-8 sm:-left-12 text-secondary">
-                  <ArrowLeft className="text-2xl sm:text-3xl" />
+                <div className={`hidden lg:block absolute top-8 sm:top-10 text-secondary ${currentContent.direction === 'rtl' ? '-right-8 sm:-right-12' : '-left-8 sm:-left-12'}`}>
+                  {currentContent.direction === 'rtl' ? 
+                    <ArrowLeft className="text-2xl sm:text-3xl transform rotate-180" /> : 
+                    <ArrowLeft className="text-2xl sm:text-3xl" />
+                  }
                 </div>
               </div>
               <img 
