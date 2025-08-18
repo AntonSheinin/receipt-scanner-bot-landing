@@ -36,6 +36,7 @@ import {
   Languages
 } from "lucide-react";
 import receiptScannerBotLogo from "../assets/receiptscannerbot-logo.png";
+import hebrewReceiptImage from "../assets/hebrew-receipt.png";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -625,7 +626,7 @@ export default function Home() {
               <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
                 <div className="rounded-2xl sm:rounded-3xl shadow-2xl mx-auto w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-sm xl:max-w-md bg-white p-4 sm:p-6">
                   <img 
-                    src="/images/israeli_receipt.png"
+                    src={hebrewReceiptImage}
                     alt="קבלה ישראלית אמיתית מסופרמרקט שופרסל"
                     className="w-full h-auto rounded-lg shadow-md"
                   />
