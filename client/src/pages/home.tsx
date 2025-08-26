@@ -37,9 +37,6 @@ import {
 } from "lucide-react";
 import receiptScannerBotLogo from "../assets/receiptscannerbot-logo.png";
 import hebrewReceiptImage from "../assets/hebrew-receipt.png";
-import modernPhoneScanningImage from "@assets/generated_images/Modern_phone_scanning_Hebrew_receipt_1c7a28c3.png";
-import aiProcessingImage from "@assets/generated_images/AI_processing_Hebrew_text_recognition_edf8c01c.png";
-import telegramChatImage from "@assets/generated_images/Hebrew_Telegram_bot_chat_interface_88951f47.png";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -766,7 +763,7 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src={modernPhoneScanningImage} 
+                src="/images/Phone_scanning_Hebrew_receipt_779bfca8.png" 
                 alt="סריקת קבלה עברית עם הטלפון" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
@@ -789,7 +786,7 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src={aiProcessingImage} 
+                src="/images/Hebrew_text_recognition_processing_55f28445.png" 
                 alt="עיבוד וזיהוי טקסט עברי" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
@@ -806,7 +803,7 @@ export default function Home() {
                 </div>
               </div>
               <img 
-                src={telegramChatImage} 
+                src="/images/Hebrew_Telegram_chat_interface_4f170f70.png" 
                 alt="ממשק טלגרם עברי לשאלות ותשובות" 
                 className="rounded-lg sm:rounded-xl shadow-lg mx-auto mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm"
               />
